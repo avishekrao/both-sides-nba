@@ -1,3 +1,4 @@
+import {automaticSalary} from './auto-salary.js';
 import {importFanspo} from './fanspo.js';
 import {manualEvidence} from './manual-evidence.js';
 import {refreshDaily,readSnapshot,syncPublishedEvidence} from './data-refresh.js';
@@ -33,7 +34,7 @@ export async function evaluateTrade(data,env){
  const selectedImpact=latestImpact.observedOn===data.date?latestImpact:await readSnapshot(env.DB,'impact:'+data.date,data.date===impactSnapshot.observedOn?impactSnapshot:latestImpact);
  const impact=tradeImpact(data,selectedImpact);
  const userEvidence=manualEvidence(data,data.manualEvidence);
- const salary=userEvidence?.salary??sampleSalary(data),potential=userEvidence?.potential??potentialEvidence(data,salarySnapshot),picks=userEvidence?.picks??pickEvidence(data);
+ const salary=userEvidence?.salary??sampleSalary(data)??await automaticSalary(data,selectedImpact),potential=userEvidence?.potential??potentialEvidence(data,salarySnapshot),picks=userEvidence?.picks??pickEvidence(data);
  const comparable=comparableTrade(data,await readHistory(env.DB));
  const evidence={impact,salary,potential,picks,comparable};
  const missing=[];if(impact?.status!=='snapshot')missing.push('player impact');if(!salary)missing.push('guaranteed salary');if(!potential)missing.push('projected potential');if(!['available','user_supplied'].includes(picks.status))missing.push('protected-pick valuation');
