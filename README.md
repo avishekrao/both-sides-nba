@@ -57,3 +57,5 @@ Code: MIT licensed. Third-party datasets and screenshots are not relicensed by t
 ## Salary policy update
 
 The user selected full-current-season plus future guarantees, rather than unpaid cash from the trade date. `worker/salary.js` calculates integer-cent totals, supports partial guarantees, labels player options and blocks unknown guarantees. The exact December 12 sample shows $1,189,640 savings for Milwaukee and added commitment for Atlanta, based on reported guaranteed base amounts. Source links and uncertainty appear in the expandable factors. `worker/salary-snapshot.js` embeds the bounded research snapshot. Update it from reviewed source data, not by scraping restricted providers.
+
+Player impact now uses a dated SportsDataverse BPM/minutes snapshot covering 654 players in 2025–26 and 2026–27. Expand factors after evaluating the supplied example to see the blend, net ratings, minutes and attribution. Refresh manually with `python3 scripts/refresh-impact.py`, then rebuild/deploy. Daily scheduling is not installed. All 18 tests pass, including missing data, season weighting and date scoping. See docs/sources.md for data attribution and limitations.

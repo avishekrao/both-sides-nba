@@ -32,3 +32,10 @@ Adding full-season guaranteed base rows yields $6,810,360 for Newell and $8,000,
 ### Accepted salary basis
 
 The user subsequently selected full current-season plus future guaranteed amounts. The earlier remaining-unpaid-cash limitation is therefore superseded. Partial guarantees count only the guaranteed portion; player-option exposure is included and labeled; unknown guarantees block totals. The $1,189,640 sample difference now follows the selected basis, subject to the disclosed source and incentive limitations.
+
+## Player impact — implemented 2026-12-12
+SportsDataverse independent BPM implementation, regular season only, season-end years 2026 and 2027. Data: SportsDataverse (sportsdataverse.org), CC BY 4.0. Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_player_impact . Data-use terms: https://github.com/sportsdataverse/sportsdataverse-data/blob/main/DATA-USE.md (upstream terms apply separately). This is not Basketball Reference's published BPM.
+
+`python3 scripts/refresh-impact.py` downloads both season assets, stores derived BPM/minutes records and records asset timestamps/SHA256. It skips a second successful refresh on the same UTC date. Rebuild and deploy to publish a refreshed snapshot. No automatic schedule is installed yet. Missing data never becomes zero; ambiguous names block evidence. Evidence is scoped to its observation date to avoid applying future data to past trades.
+
+Blend: (2 * current minutes * current BPM + previous minutes * previous BPM) / (2 * current minutes + previous minutes). No prior season means current-only with a note; no minutes means unavailable. Small sample threshold is a project heuristic of 500 combined minutes. Team delta sums incoming minus outgoing ratings, not projected team wins. A later roster/minutes model would be needed for that interpretation.
