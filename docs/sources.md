@@ -39,3 +39,11 @@ SportsDataverse independent BPM implementation, regular season only, season-end 
 `python3 scripts/refresh-impact.py` downloads both season assets, stores derived BPM/minutes records and records asset timestamps/SHA256. It skips a second successful refresh on the same UTC date. Rebuild and deploy to publish a refreshed snapshot. No automatic schedule is installed yet. Missing data never becomes zero; ambiguous names block evidence. Evidence is scoped to its observation date to avoid applying future data to past trades.
 
 Blend: (2 * current minutes * current BPM + previous minutes * previous BPM) / (2 * current minutes + previous minutes). No prior season means current-only with a note; no minutes means unavailable. Small sample threshold is a project heuristic of 500 combined minutes. Team delta sums incoming minus outgoing ratings, not projected team wins. A later roster/minutes model would be needed for that interpretation.
+
+## Daily backend and sample evaluation
+
+The app now ingests SportsDataverse published impact CSVs plus `nba_stats_team_game_logs/team_game_logs_2027.csv`. Standings count completed regular-season wins/losses, require all 30 teams and display the latest game date. The December 12 refresh contains games through December 10. A SQLite/D1 unique date claim permits at most one refresh attempt daily; failed attempts preserve the prior snapshot and are retried the next day. Historical impact snapshots are retained by observation date.
+
+The two manually observed CraftedNBA peak values now appear as explicitly labeled research evidence for the sample; they are not an automated data feed. Present quality and projected peak are overlapping evidence. The pick factor is verified zero only when the user confirms no picks. The conditional-path pick calculator requires supplied probabilities and values; it does not claim to reproduce the Sloan risk-adjusted model, and real picks remain blocked.
+
+Two sourced historical trades seed the database (Grimes–Martin and Springer–Houston). Matching uses only asset counts and explicitly reports incomplete coverage. This starter comparison is explanatory and is excluded from model prompts. Complete 2024–25-to-present coverage and value-aware historical matching remain unfinished.

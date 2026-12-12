@@ -7,8 +7,8 @@ Input: two-team Fanspo screenshot; user confirms players, picks, protections, va
 Defaults: record below .400 => Build for the future; .400–.600 inclusive => Stay balanced; above .600 => Win now. No games or missing record => balanced with an explicit missing-data label. Backend record/default refresh at most once per day; users can override.
 
 Four factors, deterministic per data snapshot:
-1. Overall player quality, this season plus last, heavier current-season weighting. No roster-fit score. Metric/weights TBD.
-2. External future potential. CraftedNBA Projected Peak provisional pending methodology, coverage and reuse.
+1. Overall player quality, this season plus last, heavier current-season weighting. No roster-fit score. SportsDataverse BPM; weight by minutes with current-season minutes doubled.
+2. External future potential. CraftedNBA Projected Peak in a two-player manually researched snapshot; complete coverage/reuse unresolved.
 3. Pick value from external research, with full protections, rollover and conveyance conditions. Formula/probabilities TBD.
 4. Outgoing guaranteed commitment minus incoming guaranteed commitment: include the full current season and future guaranteed amounts. Count only the guaranteed portion of partial guarantees. Include exercised team options and labeled player-option exposure; exclude unexercised team options and unearned incentives. Unknown amounts block the total; never infer guarantees from cap hits.
 

@@ -25,6 +25,6 @@ export function tradeImpact(trade,snapshot) {
   return {status:complete?'snapshot':'incomplete',observedOn:snapshot.observedOn,players,
     teams:complete?trade.teams.map((t,i)=>({name:t.name,delta:total(trade.teams[1-i])-total(t)})):[],
     policy:'(2 × current minutes × current BPM + previous minutes × previous BPM) / (2 × current minutes + previous minutes). Regular season only. Small sample: fewer than 500 combined minutes.',
-    caveat:'Sum of incoming ratings minus outgoing ratings; this is not a forecast of team wins. Daily refresh is not yet scheduled.',
+    caveat:'Sum of incoming ratings minus outgoing ratings; this is not a forecast of team wins. Refresh timestamps identify the evidence snapshot; source updates can lag.',
     source:snapshot.source, attribution:'Data: SportsDataverse (sportsdataverse.org), CC BY 4.0'};
 }

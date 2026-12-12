@@ -1,61 +1,53 @@
 # Both Sides — NBA Trade Lab
 
-An early, screenshot-first prototype for evaluating a proposed NBA trade from both teams' perspectives. **Not yet a functioning live trade evaluator.** It never invents player metrics or acceptance decisions when data is absent.
+A class-project prototype for casual NBA fans. One evaluator gathers deterministic evidence, then makes two independent model calls: each team accepts or rejects the proposed trade. Both must say yes. Model decisions are judgments, not predictions of NBA front offices.
 
 ## Run locally
 
-Requires Node.js 20 or newer. No package installation is required.
+Requires Node 22.13+ and Python 3 for the optional snapshot downloader.
 
 ```sh
+npm ci
+npm test
 npm run dev
 ```
 
-Open http://127.0.0.1:4317. Click **Load Hawks–Bucks example**, review the two teams and assets, confirm the checkbox, and evaluate. The expected result is an explicit missing-data status. Try a failing Fanspo verdict to test the legality gate.
+Open http://127.0.0.1:4317 and load the Hawks–Bucks example. The app creates an ignored local SQLite database and applies schema migrations automatically. AI is disabled by default, so this flow incurs no model charges.
 
-```sh
-npm test
-npm run build
-```
+For optional live AI, configure an ignored `.env.local` using `.env.example` as a guide. Supply your own OpenAI API key, model and `AI_ENABLED=true` only after reviewing API billing. Never commit keys. The key used by the original author is not distributed. Two independent Responses API calls power decisions; screenshot extraction uses an additional call. No other team's decision is included in a team's prompt. Automated tests use a mocked transport, not paid API calls.
 
-The build creates a standalone Cloudflare Worker at `dist/server/index.js`. Sites deployment identity is in `.openai/hosting.json`; replace that identity when deploying your own copy.
+## What works
 
-## Implemented
+- Fanspo screenshot upload, optional AI extraction, manual confirmation and attributed legality verdict.
+- Two-season SportsDataverse BPM blend for 654 players: current minutes count twice.
+- Sample guaranteed salary and projected-peak evidence for Ryan Rollins / Asa Newell on December 12, 2026.
+- No-pick trades receive a factual zero pick delta; trades containing picks remain blocked pending verified valuation inputs.
+- A protection-path expected-value calculator with validation; no fabricated pick probability model.
+- Daily standings and impact ingestion with persisted timestamps, checksums and one-attempt-per-UTC-day enforcement.
+- Shared feedback in SQLite/D1, plus browser-local export fallback.
+- A two-trade historical starter collection and explicitly labeled structural comparison based on asset counts.
+- Two independent yes/no model calls behind a disabled-by-default switch.
 
-- Responsive screenshot preview and editable two-team trade confirmation.
-- Manually transcribed example from the user's December 12, 2026 Fanspo screenshot: Atlanta sends Asa Newell; Milwaukee sends Ryan Rollins; no picks shown.
-- Optional image extraction through the Responses API with a strict JSON schema. Set server environment variables `OPENAI_API_KEY` and `OPENAI_MODEL` to a vision/structured-output-capable model to enable it. Never put keys in browser code. Model calls may cost money; free data sources does not imply free inference.
-- Fanspo validation attribution, pass/fail/unknown handling, manual strategy overrides.
-- Pure functions for deterministic raw factor differences and record-based default strategies.
-- Independent evaluation orchestration, tested with mock model calls. Not connected to live evidence or the public evaluation endpoint yet.
-- Expandable factor availability, trade JSON export, browser-local feedback with JSON export.
-- Fifteen tests for boundaries, isolation, signs, validation, partial guarantees, options, incentives, and missing-data handling.
+## Data refresh and storage
 
-## Not implemented / blocked
+The hosted app uses Cloudflare D1 with the schema in `db/schema.js` and generated `drizzle/` migrations. Local preview uses Node SQLite with the same migrations. `POST /api/admin/refresh` fetches published SportsDataverse CSV assets, updates impact and standings atomically, and preserves the last good snapshot on failure. One attempt per UTC day avoids repeated source requests; a failed run is retried the following day. `POST /api/admin/seed` idempotently populates the starter historical collection. These endpoints require `OWNER_PRIVATE_ADMIN=true` and rely on the existing owner-only Sites access boundary. **Disable these routes and add administrator authorization before broadening site access.**
 
-- Approved reusable data feeds, complete contract guarantees, current/previous-season impact values, future projections and pick ownership.
-- Actual four-score normalization, strategy weights and protected-pick valuation.
-- Daily backend standings refresh and its persistence.
-- Populated historical-trade database and comparable-trade retrieval.
-- A dated salary research snapshot is now shown for the exact supplied Hawks–Bucks example. It is not a live feed.
-- Live yes/no decisions: `/api/evaluate` deliberately returns missing-data status until trustworthy server-side evidence is connected.
-- Shared feedback storage, public GitHub repository and public launch. The current deployment is owner-private.
+Refresh does not scrape salary or potential sites. Their manual snapshots never silently update. Historical proposal dates must match the applicable impact snapshot; old data is not replaced with future evidence.
 
-Image extraction has not been tested against a live model; no API credentials were configured during creation. The sample is manual transcription, not proof of extraction accuracy. Fanspo badges are reported evidence, not independent NBA approval; edited trade fields can invalidate the badge and must be reconfirmed in Fanspo.
+## Limits and unfinished work
 
-## Architecture
+This is not a complete NBA trade evaluator. Salary and potential coverage are limited to the sample. Pick valuation still needs a calibrated external curve, ownership, protections and conveyance probabilities. The historical collection is not complete from 2024–25 to present; structural matching is not a value-based comparable. Team defaults depend on the source's latest completed game, which may lag the refresh date. Fanspo legality is not independently verified. No sign-and-trades or trade exceptions are supported.
 
-`worker/core.js` contains pure scoring/strategy/validation and independent evaluation orchestration. `worker/index.js` serves the app and extraction/evaluation endpoints. `worker/page.js` is the embedded interface. `scripts/dev.mjs` is a dependency-free local server; `scripts/build.mjs` makes one deployable module. See `docs/spec.md`, `docs/sources.md`, and `data/schema.sql` for planned integrations.
+AI remains disabled on the hosted prototype pending billing review and hosted secret configuration. No live model test has been performed. The interface and adapter are tested with mocked responses. Source timestamps and uncertainty are displayed with evidence.
 
-Before public deployment, add shared storage, authentication/rate limits for model endpoints, upload-stream size enforcement, and verified data adapters. Do not enable a paid model key on an unrestricted public endpoint.
+## Development
 
-## Feedback / class launch
+`npm test` runs numerical, validation and orchestration tests. `npm run build` emits the Worker. `npm run db:generate` generates schema migrations; never edit applied migrations. `python3 scripts/refresh-impact.py` refreshes the bundled fallback snapshot at most once daily. Private local state belongs in `.local/`; `.env*`, `.dev.vars*` and `node_modules/` are ignored.
 
-Prototype notes are local to the visitor's browser. Export them and record what changed in `docs/feedback-log.md`. This is not yet the final class submission: it still needs live evaluations, a public repository, an external user, a launch post and a documented feedback-driven change.
+## Attribution and license
 
-Code: MIT licensed. Third-party datasets and screenshots are not relicensed by this repository.
+Code: MIT. Data licenses are separate. Data: SportsDataverse (sportsdataverse.org), CC BY 4.0 — https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_player_impact . The compilation license does not override upstream provider terms. Small manual salary/potential observations link to their sources; no automated salary or CraftedNBA collector is enabled. See `docs/sources.md` for methodology and limitations.
 
-## Salary policy update
+## Class project status
 
-The user selected full-current-season plus future guarantees, rather than unpaid cash from the trade date. `worker/salary.js` calculates integer-cent totals, supports partial guarantees, labels player options and blocks unknown guarantees. The exact December 12 sample shows $1,189,640 savings for Milwaukee and added commitment for Atlanta, based on reported guaranteed base amounts. Source links and uncertainty appear in the expandable factors. `worker/salary-snapshot.js` embeds the bounded research snapshot. Update it from reviewed source data, not by scraping restricted providers.
-
-Player impact now uses a dated SportsDataverse BPM/minutes snapshot covering 654 players in 2025–26 and 2026–27. Expand factors after evaluating the supplied example to see the blend, net ratings, minutes and attribution. Refresh manually with `python3 scripts/refresh-impact.py`, then rebuild/deploy. Daily scheduling is not installed. All 18 tests pass, including missing data, season weighting and date scoping. See docs/sources.md for data attribution and limitations.
+Built: prototype and tests. Shipped: owner-private deployment only; external-user verification pending. Launch: no community post sent. Listen: collection works; real-user feedback and resulting changes still need to be documented in `docs/feedback-log.md`.
