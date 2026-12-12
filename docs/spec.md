@@ -1,0 +1,19 @@
+# V1 specification
+
+Audience: casual NBA fans; extensible architecture for later advanced use. One agent, two independent team model calls. Two yes decisions mean success; otherwise failure. No debate or counteroffers.
+
+Input: two-team Fanspo screenshot; user confirms players, picks, protections, validation and date. Original link requested if validation is absent. Attribute CBA compliance to Fanspo. Exclude sign-and-trades and trades using exceptions.
+
+Defaults: record below .400 => Build for the future; .400–.600 inclusive => Stay balanced; above .600 => Win now. No games or missing record => balanced with an explicit missing-data label. Backend record/default refresh at most once per day; users can override.
+
+Four factors, deterministic per data snapshot:
+1. Overall player quality, this season plus last, heavier current-season weighting. No roster-fit score. Metric/weights TBD.
+2. External future potential. CraftedNBA Projected Peak provisional pending methodology, coverage and reuse.
+3. Pick value from external research, with full protections, rollover and conveyance conditions. Formula/probabilities TBD.
+4. Outgoing remaining guaranteed salary minus incoming remaining guaranteed salary. Do not multiply displayed annual salary by years or confuse cap hits with guarantees.
+
+Historical completed trades from 2024–25 to present preloaded into database. Closest comparable supports explanation only; it does not influence scores or yes/no calls. Do not use post-trade outcomes as information available at the trade date when calculating comparable features.
+
+Output: overall verdict, each team's short yes/no explanation, expandable four factors with sources and snapshot timestamps, historical comparison, per-team Agree/Disagree and optional Why feedback.
+
+Open work: source access/reuse; normalization and weights; rookie/missing-season handling; veteran potential coverage; protections; stale screenshot/date policy; shared feedback; daily refresh infrastructure. No invented zeroes for unknown values.
