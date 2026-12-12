@@ -51,3 +51,7 @@ Code: MIT. Data licenses are separate. Data: SportsDataverse (sportsdataverse.or
 ## Class project status
 
 Built: prototype and tests. Shipped: owner-private deployment only; external-user verification pending. Launch: no community post sent. Listen: collection works; real-user feedback and resulting changes still need to be documented in `docs/feedback-log.md`.
+
+## Refresh outside Codex
+
+GitHub Actions runs `.github/workflows/refresh-evidence.yml` daily at 14:17 UTC and can also be run manually from the Actions tab. It downloads public SportsDataverse release assets, validates them, and commits `data/published/latest.json`. On page load, the hosted site checks this published snapshot and atomically adopts it if newer; the last good database data remains available if GitHub or the source is unavailable. The workflow has no OpenAI key and makes no paid model requests. GitHub scheduled runs may be delayed or disabled after repository inactivity. Source observation dates are displayed in the app.

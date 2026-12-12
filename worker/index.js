@@ -1,4 +1,4 @@
-import {refreshDaily,readSnapshot} from './data-refresh.js';
+import {refreshDaily,readSnapshot,syncPublishedEvidence} from './data-refresh.js';
 import {potentialEvidence} from './potential.js';
 import {pickEvidence} from './picks.js';
 import {comparableTrade,seedHistory,readHistory} from './history.js';
@@ -48,7 +48,7 @@ export default {async fetch(request,env={}){
  const url=new URL(request.url);
  if(request.method==='GET'&&url.pathname==='/')return new Response(html,{headers:{'Content-Type':'text/html; charset=utf-8','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Cache-Control':'no-store'}});
  if(request.method==='GET'&&url.pathname==='/api/health')return json({status:'prototype',aiConfigured:Boolean(env.AI_ENABLED==='true'&&env.OPENAI_API_KEY&&env.OPENAI_MODEL),persistentStorage:Boolean(env.DB),liveData:false});
- if(request.method==='GET'&&url.pathname==='/api/data')return json({impact:(await readSnapshot(env.DB,'impact',impactSnapshot)).observedOn,standings:await readSnapshot(env.DB,'standings'),note:'Data: SportsDataverse (sportsdataverse.org), CC BY 4.0. Refreshes at most once per UTC day.'});
+ if(request.method==='GET'&&url.pathname==='/api/data'){try{await syncPublishedEvidence(env.DB)}catch{}return json({impact:(await readSnapshot(env.DB,'impact',impactSnapshot)).observedOn,standings:await readSnapshot(env.DB,'standings'),note:'Data: SportsDataverse (sportsdataverse.org), CC BY 4.0. Published daily by GitHub Actions.'});}
  if(request.method!=='POST'||!['/api/extract','/api/evaluate','/api/feedback','/api/admin/refresh','/api/admin/seed'].includes(url.pathname))return json({error:'Not found'},404);
  const origin=request.headers.get('Origin');if(origin&&origin!==url.origin)return json({error:'Origin not allowed'},403);
  try{

@@ -42,3 +42,25 @@ export async function refreshDaily(db,fetcher=fetch,now=new Date()){
  }catch(e){await db.prepare('UPDATE refresh_runs SET status=?,details=?,updated_at=? WHERE day=?').bind('failed',String(e.message).slice(0,200),now.toISOString(),day).run();throw e}
 }
 export async function readSnapshot(db,id,fallback=null){if(!db)return fallback;const row=await db.prepare('SELECT payload FROM snapshots WHERE id=?').bind(id).first();return row?JSON.parse(row.payload):fallback}
+
+// The public GitHub workflow is the sole scheduled fetcher. The site adopts newer
+// published snapshots on demand, retaining the last good database snapshot.
+export async function syncPublishedEvidence(db, fetcher=fetch){
+ if(!db)return false;
+ const url='https://raw.githubusercontent.com/avishekrao/both-sides-nba/main/data/published/latest.json';
+ const cache=globalThis.caches?.default;
+ const key=new Request(url);
+ let response=cache?await cache.match(key):null;
+ if(!response){
+  response=await fetcher(url,{signal:AbortSignal.timeout(10000)});
+  if(!response.ok)throw Error('Published evidence unavailable');
+  if(cache){const copy=new Response(response.clone().body,{headers:{'Cache-Control':'public, max-age=3600','Content-Type':'application/json'}});await cache.put(key,copy)}
+ }
+ const data=await response.json();
+ if(data.version!==1||!/^\d{4}-\d{2}-\d{2}$/.test(data.observedOn)||data.observedOn>new Date().toISOString().slice(0,10)||data.impact?.observedOn!==data.observedOn||data.standings?.observedOn!==data.observedOn||!Array.isArray(data.impact.players)||data.impact.players.length<300||!Array.isArray(data.standings.teams)||data.standings.teams.length!==30)throw Error('Published evidence failed validation');
+ const prior=await readSnapshot(db,'impact');
+ if(prior?.observedOn>=data.observedOn)return false;
+ const now=new Date().toISOString();
+ await db.batch([db.prepare('INSERT OR REPLACE INTO snapshots(id,payload,updated_at) VALUES(?,?,?)').bind('impact:'+data.observedOn,JSON.stringify(data.impact),now),db.prepare('INSERT OR REPLACE INTO snapshots(id,payload,updated_at) VALUES(?,?,?)').bind('impact',JSON.stringify(data.impact),now),db.prepare('INSERT OR REPLACE INTO snapshots(id,payload,updated_at) VALUES(?,?,?)').bind('standings',JSON.stringify(data.standings),now)]);
+ return true;
+}
