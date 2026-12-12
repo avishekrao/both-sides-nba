@@ -30,7 +30,7 @@ export function parseFanspoHTML(html,id){
 }
 export async function importFanspo(value,fetcher=fetch){
  const {id,url}=fanspoTradeURL(value);
- const res=await fetcher(url,{headers:{'User-Agent':'BothSidesTradeLab/1.0'},redirect:'error',signal:AbortSignal.timeout(15000)});
+ const res=await fetcher(url,{headers:{'User-Agent':'BothSidesTradeLab/1.0'},redirect:'manual',signal:AbortSignal.timeout(15000)});
  if(!res.ok)throw Error('Fanspo could not load this trade. Try a public trade link or screenshot.');
  const length=Number(res.headers.get('content-length'));if(length>2000000)throw Error('Fanspo page is too large.');
  const body=await res.text();if(body.length>2000000)throw Error('Fanspo page is too large.');
