@@ -7,3 +7,22 @@ export function expectedPickValue({paths,source,probabilitySource,discountRate=0
  if(Math.abs(probability-1)>1e-8)throw Error('Conveyance paths must exhaust probability mass');return {value,source,probabilitySource,discountRate};
 }
 export function pickEvidence(trade){return trade.teams.some(t=>t.picks.length)?{status:'missing',note:'Pick ownership, protection chains, a calibrated value curve and conveyance probabilities must be verified before scoring.'}:{status:'available',teams:trade.teams.map(t=>({name:t.name,delta:0})),note:'No draft picks are included in this confirmed trade.'}}
+
+// Baseline estimated value for explicitly unprotected picks only.
+// Published curve: Behbehani's rookie-contract VORP curve, first pick = 100.
+// Without a sourced future standings model, all 30 draft slots are equally likely.
+const rookieCurve=[100,91.9,84.4,77.4,70.9,64.9,59.3,54.2,49.5,45.3,41.4,37.9,34.7,31.8,29.3,27.1,25.1,23.3,21.8,20.5,19.4,18.4,17.6,17,16.4,15.9,15.5,15.1,14.7,14.4,14,13.6,13.2,12.8,12.4,11.9,11.4,10.9,10.4,9.9,9.4,8.9,8.3,7.8,7.2,6.7,6.2,5.6,5.1,4.6,4,3.5,3,2.5,2.1,1.6,1.2,0.8,0.4,0];
+export function automaticPickEvidence(trade){
+ const picks=trade.teams.flatMap(t=>t.picks),tradeYear=Number((trade.date||'').slice(0,4));
+ if(!picks.length)return pickEvidence(trade);
+ const records=[];
+ for(const name of picks){
+  const m=name.match(/^(\d{4}) round ([12]) · (.+?) · unprotected$/i);
+  if(!m||Number(m[1])<tradeYear||Number(m[1])>tradeYear+7)return pickEvidence(trade);
+  const round=Number(m[2]);const values=rookieCurve.slice((round-1)*30,round*30);
+  const expected=values.reduce((s,v)=>s+v,0)/30;
+  records.push({name,value:expected,source:'https://github.com/tirdod/NBA-Draft-Pick-Value',model:'Uniform 30-slot baseline; first overall pick = 100'});
+ }
+ const sum=t=>t.picks.reduce((n,p)=>n+records.find(r=>r.name===p).value,0);
+ return {status:'estimated',players:records,teams:trade.teams.map((t,i)=>({name:t.name,delta:sum(trade.teams[1-i])-sum(t)})),note:'Research-based draft value curve with all 30 draft positions equally likely. This is a generic baseline, not a forecast of team standings; no discount for time is applied. Protected picks and swaps need verified conveyance details.'};
+}

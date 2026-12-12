@@ -21,7 +21,7 @@ For optional live AI, configure an ignored `.env.local` using `.env.example` as 
 - Fanspo link import or screenshot upload, confirmation, and attributed legality verdict (screenshot extraction requires AI).
 - Two-season SportsDataverse BPM blend for 654 players: current minutes count twice.
 - Sample guaranteed salary and projected-peak evidence for Ryan Rollins / Asa Newell on December 12, 2026.
-- No-pick trades receive a factual zero pick delta. For other trades, trades containing picks wait for automatic valuation.
+- No-pick trades receive a factual zero pick delta. For other trades, explicitly unprotected picks get an estimated research-based baseline; protected picks and swaps await reliable conveyance valuation.
 - A protection-path expected-value calculator with validation; no fabricated pick probability model.
 - Daily standings and impact ingestion with persisted timestamps, checksums and one-attempt-per-UTC-day enforcement.
 - Shared feedback in SQLite/D1, plus browser-local export fallback.

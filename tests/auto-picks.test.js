@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {automaticPickEvidence} from '../worker/picks.js';
+const input={date:'2026-12-12',teams:[{name:'A',players:[],picks:['2028 round 1 · Atlanta Hawks · unprotected']},{name:'B',players:[],picks:['2028 round 2 · Milwaukee Bucks · unprotected']}]};
+test('unprotected picks use a sourced equal-slot baseline with symmetric deltas',()=>{const x=automaticPickEvidence(input);assert.equal(x.status,'estimated');assert.ok(x.players[0].value>x.players[1].value);assert.equal(x.teams[0].delta,-x.teams[1].delta);assert.match(x.note,/equally likely/);});
+test('protected and swap picks remain unresolved',()=>{const x=structuredClone(input);x.teams[0].picks=['2028 round 1 · Atlanta Hawks · leastFavorable'];assert.equal(automaticPickEvidence(x).status,'missing')});

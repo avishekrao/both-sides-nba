@@ -57,3 +57,7 @@ The historical starter collection now contains 51 two-team records derived from 
 ## Automatic Fanspo contract lookup
 
 The application fetches a Fanspo player contract page on demand for each player in a current-date trade, using a unique NBA player ID matched from the impact data. It includes explicit guaranteed base salary and player options, and recognizes an exercised team option only when a dated source note supports it. Unknown flags, partial guarantees and unclear or expired option deadlines block the automatic total. Fanspo and SalarySwish can disagree; the sample retains its separate research snapshot with its original source and caveats. Contract estimates exclude unearned incentives. Historical trades never receive current contract data. Fanspo access is an undocumented page integration, not a guaranteed API.
+
+## Unprotected draft pick baseline
+
+The unprotected-pick baseline uses Tirdod Behbehani’s [draft value curve](https://github.com/tirdod/NBA-Draft-Pick-Value), normalized to 100 for the first pick. It assumes each of the 30 positions in a round is equally likely and uses no time discount. This is explicitly a neutral baseline, not a forecast of draft order or a protected-pick value. The model only accepts unambiguously unprotected first- or second-round picks within seven years. Protections, swaps and ambiguous terms remain missing pending credible conveyance distributions.
