@@ -1,3 +1,4 @@
+import {manualEvidence} from './manual-evidence.js';
 import {refreshDaily,readSnapshot,syncPublishedEvidence} from './data-refresh.js';
 import {potentialEvidence} from './potential.js';
 import {pickEvidence} from './picks.js';
@@ -30,15 +31,16 @@ export async function evaluateTrade(data,env){
  const latestImpact=await readSnapshot(env.DB,'impact',impactSnapshot);
  const selectedImpact=latestImpact.observedOn===data.date?latestImpact:await readSnapshot(env.DB,'impact:'+data.date,data.date===impactSnapshot.observedOn?impactSnapshot:latestImpact);
  const impact=tradeImpact(data,selectedImpact);
- const salary=sampleSalary(data),potential=potentialEvidence(data,salarySnapshot),picks=pickEvidence(data);
+ const userEvidence=manualEvidence(data,data.manualEvidence);
+ const salary=userEvidence?.salary??sampleSalary(data),potential=userEvidence?.potential??potentialEvidence(data,salarySnapshot),picks=userEvidence?.picks??pickEvidence(data);
  const comparable=comparableTrade(data,await readHistory(env.DB));
  const evidence={impact,salary,potential,picks,comparable};
- const missing=[];if(impact?.status!=='snapshot')missing.push('player impact');if(!salary)missing.push('guaranteed salary');if(!potential)missing.push('projected potential');if(picks.status!=='available')missing.push('protected-pick valuation');
+ const missing=[];if(impact?.status!=='snapshot')missing.push('player impact');if(!salary)missing.push('guaranteed salary');if(!potential)missing.push('projected potential');if(!['available','user_supplied'].includes(picks.status))missing.push('protected-pick valuation');
  if(missing.length)return {...evidence,status:'blocked',message:'Missing verified evidence: '+missing.join(', ')+'. Available evidence is shown below. Fanspo legality is reported, not independently checked.'};
- if(env.AI_ENABLED!=='true'||!env.OPENAI_API_KEY||!env.OPENAI_MODEL)return {...evidence,status:'blocked',message:'All four factor inputs are available for this research example. Live AI decisions are disabled until API billing and hosted configuration are ready. Fanspo legality is reported, not independently checked.'};
+ if(env.AI_ENABLED!=='true'||!env.OPENAI_API_KEY||!env.OPENAI_MODEL)return {...evidence,status:'blocked',message:'All four factor inputs are available for this trade. Live AI decisions are disabled until API billing and hosted configuration are ready. Fanspo legality is reported, not independently checked.'};
  const decisions=await Promise.all(data.teams.map(async(team,i)=>{
  const evidence={impact:impact.teams[i].delta,potential:potential.teams[i].delta,pickValue:picks.teams[i].delta,savingsDollars:salary.teams[i].savingsCents/100,notes:[impact.caveat,potential.note,salary.caveat,picks.note]};
- const input={team:team.name,strategy:team.strategy,sends:team.players,receives:data.teams[1-i].players,evidence};
+ const input={team:team.name,strategy:team.strategy,sends:{players:team.players,picks:team.picks},receives:{players:data.teams[1-i].players,picks:data.teams[1-i].picks},evidence};
  const d=await modelJSON(env,decisionInstructions,JSON.stringify(input),decisionSchema,'team_decision');
  if(typeof d.accept!=='boolean'||typeof d.explanation!=='string'||!d.explanation.trim()||d.explanation.length>1500)throw Error('Invalid team decision');return {...d,team:team.name};
  }));

@@ -1,0 +1,15 @@
+function safeSource(value){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&u.hostname.includes('.')?u.href:null}catch{return null}}
+export function manualEvidence(trade,manual){
+ if(!manual)return null;if(!Array.isArray(manual.players)||!Array.isArray(manual.picks))throw Error('Manual evidence must contain player and pick lists.');
+ const allPlayers=trade.teams.flatMap(t=>t.players),allPicks=trade.teams.flatMap(t=>t.picks);
+ if(manual.players.length!==allPlayers.length||manual.picks.length!==allPicks.length)throw Error('Provide evidence for every player and pick.');
+ const check=(items,names,kind)=>{const keys=new Set();for(const item of items){if(!item||typeof item.name!=='string'||keys.has(item.name)||!names.includes(item.name))throw Error('Each '+kind+' must match one asset exactly.');keys.add(item.name);if(!safeSource(item.source))throw Error('A valid HTTPS source is required for every '+kind+'.');}};
+ check(manual.players,allPlayers,'player');check(manual.picks,allPicks,'pick');
+ for(const p of manual.players){if(!Number.isFinite(p.peak)||p.peak< -20||p.peak>20||!Number.isSafeInteger(p.guaranteedCents)||p.guaranteedCents<0||p.guaranteedCents>100000000000||!safeSource(p.peakSource))throw Error('Player evidence requires a sourced projected peak and guaranteed salary in cents.');}
+ for(const p of manual.picks){if(!Number.isFinite(p.value)||p.value<0||p.value>1000||!safeSource(p.probabilitySource)||typeof p.protection!=='string'||!p.protection.trim())throw Error('Pick evidence requires a sourced expected value, probability source, and protection terms.');}
+ const sum=(t,items,key)=>t.reduce((n,name)=>n+items.find(x=>x.name===name)[key],0);
+ const potential={status:'user_supplied',observedOn:trade.date,metric:'User-supplied projected peak',players:manual.players.map(p=>({name:p.name,value:p.peak,source:safeSource(p.peakSource)})),teams:trade.teams.map((t,i)=>({name:t.name,delta:sum(trade.teams[1-i].players,manual.players,'peak')-sum(t.players,manual.players,'peak')})),note:'User-supplied values and sources have not been independently verified. Peak and current impact may overlap.'};
+ const salary={status:'user_supplied',observedOn:trade.date,players:manual.players.map(p=>({name:p.name,totalCents:p.guaranteedCents,source:safeSource(p.source)})),teams:trade.teams.map((t,i)=>({name:t.name,savingsCents:sum(t.players,manual.players,'guaranteedCents')-sum(trade.teams[1-i].players,manual.players,'guaranteedCents')})),policy:'User-supplied total guaranteed salary, including full current season and future guarantees.',caveat:'Amounts and sources have not been independently verified; include partial guarantees and player-option exposure as applicable.'};
+ const picks={status:'user_supplied',players:manual.picks,teams:trade.teams.map((t,i)=>({name:t.name,delta:sum(trade.teams[1-i].picks,manual.picks,'value')-sum(t.picks,manual.picks,'value')})),note:allPicks.length?'User-supplied expected pick values and protection assumptions; sources and values not independently verified.':'No draft picks are included.'};
+ return {salary,potential,picks};
+}
