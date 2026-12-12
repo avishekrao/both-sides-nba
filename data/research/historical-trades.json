@@ -1,0 +1,1344 @@
+[
+  {
+    "id": "nba-2024-12-15-pacers-get-bryant-from-heat-dec-15",
+    "date": "2024-12-15",
+    "title": "Pacers get Bryant from Heat (Dec. 15)",
+    "teams": [
+      {
+        "name": "Indiana Pacers",
+        "players": [],
+        "picks": [
+          "2031 second-round pick swap"
+        ]
+      },
+      {
+        "name": "Miami Heat",
+        "players": [
+          "Thomas Bryant"
+        ],
+        "picks": []
+      }
+    ],
+    "source": "https://www.nba.com/news/pacers-heat-trade-thomas-bryant",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2024-12-15-warriors-get-schroder-from-nets-dec-15",
+    "date": "2024-12-15",
+    "title": "Warriors get Schröder from Nets (Dec. 15)",
+    "teams": [
+      {
+        "name": "Golden State Warriors",
+        "players": [
+          "De’Anthony Melton",
+          "Reece Beekman"
+        ],
+        "picks": [
+          "2026 second-round pick (via Atlanta)",
+          "2028 second-round pick (via Atlanta)",
+          "2029 second-round pick (via Golden State)"
+        ]
+      },
+      {
+        "name": "Brooklyn Nets",
+        "players": [
+          "Dennis Schröder"
+        ],
+        "picks": [
+          "2025 second-round pick (via Miami, top 37 protected)"
+        ]
+      }
+    ],
+    "source": "https://www.nba.com/news/dennis-schroder-trade-warriors-nets",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2024-12-29-lakers-trade-russell-to-nets-dec-29",
+    "date": "2024-12-29",
+    "title": "Lakers trade Russell to Nets (Dec. 29)",
+    "teams": [
+      {
+        "name": "Los Angeles Lakers",
+        "players": [
+          "D’Angelo Russell",
+          "Maxwell Lewis"
+        ],
+        "picks": [
+          "Three future 2nd-round picks",
+          "Three future 2nd-round picks",
+          "Three future 2nd-round picks"
+        ]
+      },
+      {
+        "name": "Brooklyn Nets",
+        "players": [
+          "Dorian Finney-Smith",
+          "Shake Milton"
+        ],
+        "picks": []
+      }
+    ],
+    "source": "https://www.nba.com/news/lakers-nets-trade-dangelo-russell-dorian-finney-smith",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2025-01-15-suns-acquire-richards-from-hornets-jan-15",
+    "date": "2025-01-15",
+    "title": "Suns acquire Richards from Hornets (Jan. 15)",
+    "teams": [
+      {
+        "name": "Phoenix Suns",
+        "players": [
+          "Josh Okogie"
+        ],
+        "picks": [
+          "Three second-round picks",
+          "Three second-round picks",
+          "Three second-round picks"
+        ]
+      },
+      {
+        "name": "Charlotte Hornets",
+        "players": [
+          "Nick Richards"
+        ],
+        "picks": [
+          "One second-round pick"
+        ]
+      }
+    ],
+    "source": "https://www.nba.com/news/suns-hornets-trade-nick-richards-josh-okogie",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2025-01-21-suns-land-3-first-rounders-from-jazz-jan-21",
+    "date": "2025-01-21",
+    "title": "Suns land 3 first-rounders from Jazz (Jan. 21)",
+    "teams": [
+      {
+        "name": "Utah Jazz",
+        "players": [],
+        "picks": [
+          "2025 least favorable first-round pick (via Cleveland, Minnesota or Utah*)",
+          "2027 least favorable first-round pick (via Cleveland, Minnesota or Utah)",
+          "2029 least favorable first-round pick (via Cleveland, Minnesota*, or Utah)"
+        ]
+      },
+      {
+        "name": "Phoenix Suns",
+        "players": [],
+        "picks": [
+          "2031 unprotected first-round pick"
+        ]
+      }
+    ],
+    "source": "https://www.nba.com/news/suns-jazz-swap-draft-picks",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2025-02-03-hornets-swap-picks-with-thunder-feb-3",
+    "date": "2025-02-03",
+    "title": "Hornets swap picks with Thunder (Feb. 3)",
+    "teams": [
+      {
+        "name": "Charlotte Hornets",
+        "players": [],
+        "picks": [
+          "2030 conditional second-round pick (via Nuggets)"
+        ]
+      },
+      {
+        "name": "Oklahoma City Thunder",
+        "players": [],
+        "picks": [
+          "2029 second-round pick (via Suns)"
+        ]
+      }
+    ],
+    "source": "https://www.nba.com/news/2024-25-nba-trade-tracker",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2025-02-05-kings-acquire-valanciunas-from-wizards-feb-5",
+    "date": "2025-02-05",
+    "title": "Kings acquire Valančiūnas from Wizards (Feb. 5)",
+    "teams": [
+      {
+        "name": "Sacramento Kings",
+        "players": [
+          "Sidy Cissoko"
+        ],
+        "picks": [
+          "Two future second-round picks",
+          "Two future second-round picks"
+        ]
+      },
+      {
+        "name": "Washington Wizards",
+        "players": [
+          "Jonas Valančiūnas"
+        ],
+        "picks": []
+      }
+    ],
+    "source": "https://www.nba.com/news/wizards-trade-jonas-valanciunas-to-kings",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2025-02-06-cavs-trade-for-hawks-hunter-feb-6",
+    "date": "2025-02-06",
+    "title": "Cavs trade for Hawks’ Hunter (Feb. 6)",
+    "teams": [
+      {
+        "name": "Cleveland Cavaliers",
+        "players": [
+          "Caris LeVert",
+          "Georges Niang"
+        ],
+        "picks": [
+          "Three second-round picks",
+          "Three second-round picks",
+          "Three second-round picks",
+          "Two pick swaps",
+          "Two pick swaps"
+        ]
+      },
+      {
+        "name": "Atlanta Hawks",
+        "players": [
+          "De’Andre Hunter"
+        ],
+        "picks": []
+      }
+    ],
+    "source": "https://www.nba.com/news/cavaliers-hawks-hunter-levert-niang-trade",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2025-02-06-celtics-trade-springer-to-rockets-feb-6",
+    "date": "2025-02-06",
+    "title": "Celtics trade Springer to Rockets (Feb. 6)",
+    "teams": [
+      {
+        "name": "Boston Celtics",
+        "players": [
+          "Jaden Springer"
+        ],
+        "picks": [
+          "2027 second-round pick",
+          "2030 second-round pick"
+        ]
+      },
+      {
+        "name": "Houston Rockets",
+        "players": [],
+        "picks": [
+          "2031 second-round pick"
+        ]
+      }
+    ],
+    "source": "https://www.nba.com/news/celtics-trade-jaden-springer-rockets",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2025-02-06-hawks-trade-bogdanovic-to-clippers-feb-6",
+    "date": "2025-02-06",
+    "title": "Hawks trade Bogdanović to Clippers (Feb. 6)",
+    "teams": [
+      {
+        "name": "LA Clippers",
+        "players": [
+          "Terance Mann",
+          "Bones Hyland"
+        ],
+        "picks": [
+          "2025 second-round pick",
+          "2026 second-round pick",
+          "2027 second-round pick"
+        ]
+      },
+      {
+        "name": "Atlanta Hawks",
+        "players": [
+          "Bogdan Bogdanović"
+        ],
+        "picks": []
+      }
+    ],
+    "source": "https://www.nba.com/news/clippers-hawks-trade-bogdan-bogdanovic",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2025-02-06-pistons-acquire-schroder-feb-6",
+    "date": "2025-02-06",
+    "title": "Pistons acquire Schröder (Feb. 6)",
+    "teams": [
+      {
+        "name": "Detroit Pistons",
+        "players": [
+          "KJ Martin (from Pistons via Sixers)"
+        ],
+        "picks": [
+          "Future second-round pick"
+        ]
+      },
+      {
+        "name": "Utah Jazz",
+        "players": [
+          "Dennis Schröder (from Jazz via Warriors)",
+          "Lindy Waters III"
+        ],
+        "picks": [
+          "Future second-round pick (via Warriors)"
+        ]
+      }
+    ],
+    "source": "https://www.nba.com/news/dennis-schroder-trade-pistons?m=",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2025-02-06-raptors-land-ingram-in-3-player-deal-feb-6",
+    "date": "2025-02-06",
+    "title": "Raptors land Ingram in 3-player deal (Feb. 6)",
+    "teams": [
+      {
+        "name": "Toronto Raptors",
+        "players": [
+          "Bruce Brown",
+          "Kelly Olynyk"
+        ],
+        "picks": [
+          "First-round pick",
+          "Second-round pick"
+        ]
+      },
+      {
+        "name": "New Orleans Pelicans",
+        "players": [
+          "Brandon Ingram"
+        ],
+        "picks": []
+      }
+    ],
+    "source": "https://www.nba.com/news/new-orleans-trades-brandon-ingram-to-toronto",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2025-02-06-suns-deal-nurkic-to-hornets-feb-6",
+    "date": "2025-02-06",
+    "title": "Suns deal Nurkić to Hornets (Feb. 6)",
+    "teams": [
+      {
+        "name": "Charlotte Hornets",
+        "players": [
+          "Cody Martin",
+          "Vasilije Micić"
+        ],
+        "picks": [
+          "2026 second-round pick"
+        ]
+      },
+      {
+        "name": "Phoenix Suns",
+        "players": [
+          "Jusuf Nurkić"
+        ],
+        "picks": [
+          "2026 first-round pick"
+        ]
+      }
+    ],
+    "source": "https://www.nba.com/news/suns-hornets-trade-jusuf-nurkic-cody-martin-vasilije-micic",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2025-02-06-wizards-land-veteran-jackson-feb-6",
+    "date": "2025-02-06",
+    "title": "Wizards land veteran Jackson (Feb. 6)",
+    "teams": [
+      {
+        "name": "Washington Wizards",
+        "players": [
+          "Jared Butler"
+        ],
+        "picks": [
+          "2027 second-round pick",
+          "2028 second-round pick",
+          "Two second-round picks in 2030",
+          "Two second-round picks in 2030"
+        ]
+      },
+      {
+        "name": "Philadelphia 76ers",
+        "players": [
+          "Reggie Jackson"
+        ],
+        "picks": [
+          "2026 first-round pick"
+        ]
+      }
+    ],
+    "source": "https://www.nba.com/news/sixers-trade-reggie-jackson-wizards/",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2025-06-15-magic-acquire-bane-from-grizzlies-june-15",
+    "date": "2025-06-15",
+    "title": "Magic acquire Bane from Grizzlies (June 15)",
+    "teams": [
+      {
+        "name": "Orlando Magic",
+        "players": [
+          "Kentavious Caldwell-Pope",
+          "Cole Anthony"
+        ],
+        "picks": [
+          "2025 first-round pick (No. 16)",
+          "2026 first-round pick (swap best from PHX/WAS)",
+          "2028 first-round pick",
+          "2029 first-round pick swap (top-2 protected)",
+          "2030 first-round pick"
+        ]
+      },
+      {
+        "name": "Memphis Grizzlies",
+        "players": [
+          "Desmond Bane"
+        ],
+        "picks": []
+      }
+    ],
+    "source": "https://www.nba.com/news/magic-grizzlies-trade-bane-caldwell-pope",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2025-06-17-pelicans-trade-for-no-23-pick-june-17",
+    "date": "2025-06-17",
+    "title": "Pelicans trade for No. 23 pick (June 17)",
+    "teams": [
+      {
+        "name": "New Orleans Pelicans",
+        "players": [],
+        "picks": [
+          "2026 first-round pick (Pacers pick, reacquired)"
+        ]
+      },
+      {
+        "name": "Indiana Pacers",
+        "players": [
+          "Mojave King",
+          "Asa Newell (No. 23 overall)"
+        ],
+        "picks": []
+      }
+    ],
+    "source": "https://www.nba.com/news/pacers-pelicans-trade-2025-draft-pick",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2025-06-25-memphis-acquires-no-11-pick-coward-june-25",
+    "date": "2025-06-25",
+    "title": "Memphis acquires No. 11 pick Coward (June 25)",
+    "teams": [
+      {
+        "name": "Memphis Grizzlies",
+        "players": [
+          "Yang Hansen (No. 16 overall)"
+        ],
+        "picks": [
+          "2028 first-round pick (via Orlando)",
+          "2027 second-round pick (via Atlanta)",
+          "2028 second-round pick (via Sacramento)"
+        ]
+      },
+      {
+        "name": "Portland Trail Blazers",
+        "players": [
+          "Cedric Coward (No. 11 overall)"
+        ],
+        "picks": []
+      }
+    ],
+    "source": "https://www.nba.com/news/reports-grizzlies-acquire-rights-to-no-11-pick-cedric-coward-from-blazers",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2025-06-25-pelicans-deal-for-no-13-pick-queen-june-25",
+    "date": "2025-06-25",
+    "title": "Pelicans deal for No. 13 pick Queen (June 25)",
+    "teams": [
+      {
+        "name": "New Orleans Pelicans",
+        "players": [
+          "Asa Newell (No. 23 overall)"
+        ],
+        "picks": [
+          "2026 first-round pick (most favorable of New Orleans or Milwaukee)"
+        ]
+      },
+      {
+        "name": "Atlanta Hawks",
+        "players": [
+          "Derik Queen (No. 13 overall)"
+        ],
+        "picks": []
+      }
+    ],
+    "source": "https://www.nba.com/news/pelicans-hawks-derik-queen-trade-2025-draft",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2025-06-25-sacramento-trades-for-no-24-pick-clifford-june-25",
+    "date": "2025-06-25",
+    "title": "Sacramento trades for No. 24 pick Clifford (June 25)",
+    "teams": [
+      {
+        "name": "Sacramento Kings",
+        "players": [],
+        "picks": [
+          "Protected 2027 first-round pick"
+        ]
+      },
+      {
+        "name": "Oklahoma City Thunder",
+        "players": [
+          "Nique Clifford (No. 24 overall)"
+        ],
+        "picks": []
+      }
+    ],
+    "source": "https://www.nba.com/news/2025-nba-draft-order",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2025-06-25-utah-moves-up-for-no-18-pick-clayton-jr-june-25",
+    "date": "2025-06-25",
+    "title": "Utah moves up for No. 18 pick Clayton Jr. (June 25)",
+    "teams": [
+      {
+        "name": "Utah Jazz",
+        "players": [
+          "Will Riley (No. 21 overall)",
+          "Jamir Watkins (No. 43 overall)"
+        ],
+        "picks": [
+          "2031 second-round pick",
+          "2032 second-round pick"
+        ]
+      },
+      {
+        "name": "Washington Wizards",
+        "players": [
+          "Walter Clayton Jr. (No. 18 overall)"
+        ],
+        "picks": []
+      }
+    ],
+    "source": "https://www.nba.com/news/2025-nba-draft-order",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2025-06-26-magic-acquire-no-32-pick-from-celtics-june-26",
+    "date": "2025-06-26",
+    "title": "Magic acquire No. 32 pick from Celtics (June 26)",
+    "teams": [
+      {
+        "name": "Orlando Magic",
+        "players": [
+          "Amari Williams (No. 46 overall)",
+          "Max Shulga (No. 57 overall)"
+        ],
+        "picks": [
+          "2026 second-round pick",
+          "2027 second-round pick"
+        ]
+      },
+      {
+        "name": "Boston Celtics",
+        "players": [
+          "Noah Penda (No. 32 overall)"
+        ],
+        "picks": []
+      }
+    ],
+    "source": "https://www.nba.com/news/2025-nba-draft-order",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2025-06-28-wizards-trade-for-colby-jones-june-28",
+    "date": "2025-06-28",
+    "title": "Wizards trade for Colby Jones (June 28)",
+    "teams": [
+      {
+        "name": "Washington Wizards",
+        "players": [
+          "Colby Jones (waived)"
+        ],
+        "picks": []
+      },
+      {
+        "name": "Oklahoma City Thunder",
+        "players": [
+          "Dillon Jones"
+        ],
+        "picks": [
+          "2029 second-round pick (via Houston)"
+        ]
+      }
+    ],
+    "source": "https://www.nba.com/news/2025-offseason-trade-tracker",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2025-06-30-hornets-trade-williams-to-suns-june-30",
+    "date": "2025-06-30",
+    "title": "Hornets trade Williams to Suns (June 30)",
+    "teams": [
+      {
+        "name": "Phoenix Suns",
+        "players": [
+          "Vasa Micić",
+          "Liam McNeeley (No. 29 overall)"
+        ],
+        "picks": [
+          "2029 first-round pick (least favorable of CLE, MIN and UTA)"
+        ]
+      },
+      {
+        "name": "Charlotte Hornets",
+        "players": [
+          "Mark Williams"
+        ],
+        "picks": []
+      }
+    ],
+    "source": "https://www.nba.com/news/suns-hornets-trade-mark-williams",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2025-06-30-jazz-trade-sexton-to-hornets-june-30",
+    "date": "2025-06-30",
+    "title": "Jazz trade Sexton to Hornets (June 30)",
+    "teams": [
+      {
+        "name": "Charlotte Hornets",
+        "players": [
+          "Jusuf Nurkić"
+        ],
+        "picks": []
+      },
+      {
+        "name": "Utah Jazz",
+        "players": [
+          "Collin Sexton"
+        ],
+        "picks": [
+          "2030 second-round pick"
+        ]
+      }
+    ],
+    "source": "https://www.nba.com/news/jazz-hornets-sexton-nurkic-trade",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2025-07-06-bucks-send-connaughton-to-hornets-july-6",
+    "date": "2025-07-06",
+    "title": "Bucks send Connaughton to Hornets (July 6)",
+    "teams": [
+      {
+        "name": "Charlotte Hornets",
+        "players": [
+          "Vasa Micić"
+        ],
+        "picks": []
+      },
+      {
+        "name": "Milwaukee Bucks",
+        "players": [
+          "Pat Connaughton"
+        ],
+        "picks": [
+          "2031 second-round pick",
+          "2032 second-round pick"
+        ]
+      }
+    ],
+    "source": "https://www.nba.com/news/pat-connaughton-trade-hornets",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2025-07-06-cavaliers-trade-for-lonzo-ball-july-6",
+    "date": "2025-07-06",
+    "title": "Cavaliers trade for Lonzo Ball (July 6)",
+    "teams": [
+      {
+        "name": "Cleveland Cavaliers",
+        "players": [
+          "Isaac Okoro"
+        ],
+        "picks": []
+      },
+      {
+        "name": "Chicago Bulls",
+        "players": [
+          "Lonzo Ball"
+        ],
+        "picks": []
+      }
+    ],
+    "source": "https://www.nba.com/news/lonzo-ball-isaac-okoro-trade",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2025-07-06-pacers-acquire-huff-july-6",
+    "date": "2025-07-06",
+    "title": "Pacers acquire Huff (July 6)",
+    "teams": [
+      {
+        "name": "Indiana Pacers",
+        "players": [],
+        "picks": [
+          "2029 second-round pick",
+          "2031 second-round pick swap"
+        ]
+      },
+      {
+        "name": "Memphis Grizzlies",
+        "players": [
+          "Jay Huff"
+        ],
+        "picks": []
+      }
+    ],
+    "source": "https://www.nba.com/news/2025-offseason-trade-tracker",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2025-07-07-blazers-get-holiday-celtics-land-simons-july-7",
+    "date": "2025-07-07",
+    "title": "Blazers get Holiday, Celtics land Simons (July 7)",
+    "teams": [
+      {
+        "name": "Portland Trail Blazers",
+        "players": [
+          "Anfernee Simons"
+        ],
+        "picks": []
+      },
+      {
+        "name": "Boston Celtics",
+        "players": [
+          "Jrue Holiday"
+        ],
+        "picks": []
+      }
+    ],
+    "source": "https://www.nba.com/news/jrue-holiday-traded-to-celtics-2023",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2025-07-08-nets-trade-for-porter-jr-nuggets-get-johnson-july-8",
+    "date": "2025-07-08",
+    "title": "Nets trade for Porter Jr., Nuggets get Johnson (July 8)",
+    "teams": [
+      {
+        "name": "Brooklyn Nets",
+        "players": [
+          "Cam Johnson"
+        ],
+        "picks": []
+      },
+      {
+        "name": "Denver Nuggets",
+        "players": [
+          "Michael Porter Jr."
+        ],
+        "picks": [
+          "2032 first-round pick"
+        ]
+      }
+    ],
+    "source": "https://www.nba.com/news/nuggets-trade-michael-porter-jr-nets-cameron-johnson",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2025-07-09-spurs-trade-for-olynyk-wizards-get-branham-july-9",
+    "date": "2025-07-09",
+    "title": "Spurs trade for Olynyk, Wizards get Branham (July 9)",
+    "teams": [
+      {
+        "name": "San Antonio Spurs",
+        "players": [
+          "Malaki Branham",
+          "Blake Wesley"
+        ],
+        "picks": [
+          "2026 second-round pick"
+        ]
+      },
+      {
+        "name": "Washington Wizards",
+        "players": [
+          "Kelly Olynyk"
+        ],
+        "picks": []
+      }
+    ],
+    "source": "https://www.nba.com/spurs/news/spurs-aquire-kelly-olynyk",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2025-07-13-nuggets-trade-saric-to-kings-for-valanciunas-july-13",
+    "date": "2025-07-13",
+    "title": "Nuggets trade Šarić to Kings for Valanciunas (July 13)",
+    "teams": [
+      {
+        "name": "Denver Nuggets",
+        "players": [
+          "Dario Šarić"
+        ],
+        "picks": []
+      },
+      {
+        "name": "Sacramento Kings",
+        "players": [
+          "Jonas Valančiūnas"
+        ],
+        "picks": []
+      }
+    ],
+    "source": "https://www.nba.com/nuggets/news/nuggets-acquire-jonas-valanciunas",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2025-08-15-nets-acquire-haywood-highsmith-aug-15",
+    "date": "2025-08-15",
+    "title": "Nets acquire Haywood Highsmith (Aug. 15)",
+    "teams": [
+      {
+        "name": "Brooklyn Nets",
+        "players": [],
+        "picks": [
+          "2026 second-round pick (protected 31-55)"
+        ]
+      },
+      {
+        "name": "Miami Heat",
+        "players": [
+          "Haywood Highsmith"
+        ],
+        "picks": [
+          "2032 second-round pick"
+        ]
+      }
+    ],
+    "source": "https://www.nba.com/news/2025-offseason-trade-tracker",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2026-01-09-wizards-add-4-time-all-star-trae-young-jan-9",
+    "date": "2026-01-09",
+    "title": "Wizards add 4-time All-Star Trae Young (Jan. 9)",
+    "teams": [
+      {
+        "name": "Washington Wizards",
+        "players": [
+          "CJ McCollum",
+          "Corey Kispert"
+        ],
+        "picks": []
+      },
+      {
+        "name": "Atlanta Hawks",
+        "players": [
+          "Trae Young"
+        ],
+        "picks": []
+      }
+    ],
+    "source": "https://www.nba.com/news/hawks-trade-trae-young-to-wizards-for-cj-mccollum-corey-kispert",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2026-02-03-grizzlies-trade-jackson-jr-to-jazz-feb-3",
+    "date": "2026-02-03",
+    "title": "Grizzlies trade Jackson Jr. to Jazz (Feb. 3)",
+    "teams": [
+      {
+        "name": "Utah Jazz",
+        "players": [
+          "Walter Clayton Jr.",
+          "Kyle Anderson",
+          "Taylor Hendricks",
+          "Georges Niang"
+        ],
+        "picks": [
+          "Three future first-round picks",
+          "Three future first-round picks",
+          "Three future first-round picks"
+        ]
+      },
+      {
+        "name": "Memphis Grizzlies",
+        "players": [
+          "Jaren Jackson Jr.",
+          "Jock Landale",
+          "John Konchar",
+          "Vince Williams Jr."
+        ],
+        "picks": []
+      }
+    ],
+    "source": "https://www.nba.com/news/jaren-jackson-jr-trade-jazz-2026",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2026-02-04-sixers-trade-mccain-to-thunder-feb-4",
+    "date": "2026-02-04",
+    "title": "Sixers trade McCain to Thunder (Feb. 4)",
+    "teams": [
+      {
+        "name": "Oklahoma City Thunder",
+        "players": [],
+        "picks": [
+          "2026 first-round pick",
+          "Three future second-round picks",
+          "Three future second-round picks",
+          "Three future second-round picks"
+        ]
+      },
+      {
+        "name": "Philadelphia 76ers",
+        "players": [
+          "Jared McCain"
+        ],
+        "picks": []
+      }
+    ],
+    "source": "https://www.nba.com/news/thunder-sixers-jared-mccain-trade",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2026-02-04-thunder-deal-dieng-to-hornets-feb-4",
+    "date": "2026-02-04",
+    "title": "Thunder deal Dieng to Hornets (Feb. 4)",
+    "teams": [
+      {
+        "name": "Charlotte Hornets",
+        "players": [
+          "Mason Plumlee"
+        ],
+        "picks": []
+      },
+      {
+        "name": "Oklahoma City Thunder",
+        "players": [
+          "Ousmane Dieng"
+        ],
+        "picks": [
+          "2029 second-round pick (via Oklahoma City)"
+        ]
+      }
+    ],
+    "source": "https://www.nba.com/news/thunder-trade-ousmane-dieng",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2026-02-05-ball-to-jazz-in-3-team-trade-feb-5",
+    "date": "2026-02-05",
+    "title": "Ball to Jazz in 3-team trade (Feb. 5)",
+    "teams": [
+      {
+        "name": "Atlanta Hawks",
+        "players": [
+          "Lonzo Ball"
+        ],
+        "picks": [
+          "Two future second-round picks (via Cavaliers)",
+          "Two future second-round picks (via Cavaliers)"
+        ]
+      },
+      {
+        "name": "Utah Jazz",
+        "players": [
+          "Jock Landale"
+        ],
+        "picks": []
+      }
+    ],
+    "source": "https://www.nba.com/news/lonzo-ball-jazz-hawks-cavs-trade",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2026-02-05-celtics-add-vucevic-from-bulls-feb-5",
+    "date": "2026-02-05",
+    "title": "Celtics add Vučević from Bulls (Feb. 5)",
+    "teams": [
+      {
+        "name": "Boston Celtics",
+        "players": [
+          "Anfernee Simons"
+        ],
+        "picks": [
+          "2026 second-round pick"
+        ]
+      },
+      {
+        "name": "Chicago Bulls",
+        "players": [
+          "Nikola Vučević"
+        ],
+        "picks": [
+          "2027 second-round pick"
+        ]
+      }
+    ],
+    "source": "https://www.nba.com/news/nikola-vucevic-trade-celtics-2026",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2026-02-05-hornets-snag-white-from-bulls-feb-5",
+    "date": "2026-02-05",
+    "title": "Hornets snag White from Bulls (Feb. 5)",
+    "teams": [
+      {
+        "name": "Charlotte Hornets",
+        "players": [
+          "Ousmane Dieng",
+          "Collin Sexton"
+        ],
+        "picks": [
+          "2029 second-round pick (least-favorable of Charlotte/Denver)",
+          "2031 second-round pick (via New York)",
+          "2031 second-round pick (via Denver)"
+        ]
+      },
+      {
+        "name": "Chicago Bulls",
+        "players": [
+          "Mike Conley Jr.",
+          "Coby White"
+        ],
+        "picks": []
+      }
+    ],
+    "source": "https://www.nba.com/news/hornets-bulls-coby-white-trade",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2026-02-05-nets-trade-for-hunter-tyson-feb-5",
+    "date": "2026-02-05",
+    "title": "Nets trade for Hunter Tyson (Feb. 5)",
+    "teams": [
+      {
+        "name": "Brooklyn Nets",
+        "players": [],
+        "picks": [
+          "2026 second-round pick (least favorable Atlanta or LA Clippers)"
+        ]
+      },
+      {
+        "name": "Denver Nuggets",
+        "players": [
+          "Hunter Tyson"
+        ],
+        "picks": [
+          "2032 second-round pick"
+        ]
+      }
+    ],
+    "source": "https://www.nba.com/news/2025-26-nba-trade-tracker",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2026-02-05-raptors-acquire-trayce-jackson-davis-feb-5",
+    "date": "2026-02-05",
+    "title": "Raptors acquire Trayce Jackson-Davis (Feb. 5)",
+    "teams": [
+      {
+        "name": "Toronto Raptors",
+        "players": [],
+        "picks": [
+          "2026 second-round pick (via Lakers)"
+        ]
+      },
+      {
+        "name": "Golden State Warriors",
+        "players": [
+          "Trayce Jackson-Davis"
+        ],
+        "picks": []
+      }
+    ],
+    "source": "https://www.nba.com/news/2025-26-nba-trade-tracker",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2026-02-05-timberwolves-trade-for-dosunmu-from-bulls-feb-5",
+    "date": "2026-02-05",
+    "title": "Timberwolves trade for Dosunmu from Bulls (Feb. 5)",
+    "teams": [
+      {
+        "name": "Chicago Bulls",
+        "players": [
+          "Ayo Dosunmu",
+          "Julian Phillips"
+        ],
+        "picks": []
+      },
+      {
+        "name": "Minnesota Timberwolves",
+        "players": [
+          "Rob Dillingham",
+          "Leonard Miller"
+        ],
+        "picks": [
+          "2026 second-round pick (least favorable Denver or Golden State)",
+          "2027 second-round pick (via Cleveland)",
+          "2031 second-round pick (most favorable Minnesota or Golden State)",
+          "2032 second-round pick (most favorable Phoenix or Houston)"
+        ]
+      }
+    ],
+    "source": "https://www.nba.com/news/ayo-dosunumu-trade-wolves-bulls",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2026-02-05-warriors-add-porzingis-for-kuminga-hield-feb-5",
+    "date": "2026-02-05",
+    "title": "Warriors add Porziņģis for Kuminga, Hield (Feb. 5)",
+    "teams": [
+      {
+        "name": "Atlanta Hawks",
+        "players": [
+          "Kristaps Porziņģis"
+        ],
+        "picks": []
+      },
+      {
+        "name": "Golden State Warriors",
+        "players": [
+          "Jonathan Kuminga",
+          "Buddy Hield"
+        ],
+        "picks": []
+      }
+    ],
+    "source": "https://www.nba.com/news/jonathan-kuminga-kristaps-porzingis-trade",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2026-06-29-june-29-blazers-acquire-morant-from-grizzlies-for-grant-murray",
+    "date": "2026-06-29",
+    "title": "June 29: Blazers acquire Morant from Grizzlies for Grant, Murray",
+    "teams": [
+      {
+        "name": "Portland Trail Blazers",
+        "players": [
+          "Jerami Grant",
+          "Kris Murray"
+        ],
+        "picks": []
+      },
+      {
+        "name": "Memphis Grizzlies",
+        "players": [
+          "Ja Morant"
+        ],
+        "picks": []
+      }
+    ],
+    "source": "https://www.nba.com/news/blazers-grizzlies-ja-morant-trade",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2026-07-06-july-6-celtics-send-brown-to-76ers",
+    "date": "2026-07-06",
+    "title": "July 6: Celtics send Brown to 76ers",
+    "teams": [
+      {
+        "name": "Philadelphia 76ers",
+        "players": [
+          "Paul George"
+        ],
+        "picks": [
+          "2028 first-round pick",
+          "2031 first-round pick (via PHI)",
+          "2028 second-round pick (best of GSW/MIL/OKC)",
+          "2030 second-round pick (best of PHX/POR/WAS)"
+        ]
+      },
+      {
+        "name": "Boston Celtics",
+        "players": [
+          "Jaylen Brown"
+        ],
+        "picks": []
+      }
+    ],
+    "source": "https://www.nba.com/news/reports-sixers-to-acquire-jaylen-brown-from-celtics",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2026-07-06-july-6-hawks-acquire-wiggins-from-okc",
+    "date": "2026-07-06",
+    "title": "July 6: Hawks acquire Wiggins from OKC",
+    "teams": [
+      {
+        "name": "Atlanta Hawks",
+        "players": [],
+        "picks": [
+          "Two future second-round picks",
+          "Two future second-round picks"
+        ]
+      },
+      {
+        "name": "Oklahoma City Thunder",
+        "players": [
+          "Aaron Wiggins"
+        ],
+        "picks": []
+      }
+    ],
+    "source": "https://www.nba.com/news/reports-hawks-acquire-guard-aaron-wiggins-from-thunder",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2026-07-06-july-6-heat-get-antetokounmpo-from-bucks",
+    "date": "2026-07-06",
+    "title": "July 6: Heat get Antetokounmpo from Bucks",
+    "teams": [
+      {
+        "name": "Miami Heat",
+        "players": [
+          "Tyler Herro",
+          "Kel’el Ware",
+          "Jaime Jaquez Jr.",
+          "Kasparas Jakučionis"
+        ],
+        "picks": [
+          "No. 13 pick in 2026 NBA Draft ( Nate Ament )",
+          "First-round picks in 2031 and 2033",
+          "Pick swap in 2030",
+          "Second-round pick in 2033"
+        ]
+      },
+      {
+        "name": "Milwaukee Bucks",
+        "players": [
+          "Giannis Antetokounmpo",
+          "Bobby Portis"
+        ],
+        "picks": []
+      }
+    ],
+    "source": "https://www.nba.com/news/reports-heat-acquire-giannis-antetokounmpo-in-blockbuster-deal",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2026-07-06-july-6-pistons-trade-for-swingman-joe",
+    "date": "2026-07-06",
+    "title": "July 6: Pistons trade for swingman Joe",
+    "teams": [
+      {
+        "name": "Detroit Pistons",
+        "players": [],
+        "picks": [
+          "Two future second-round picks",
+          "Two future second-round picks"
+        ]
+      },
+      {
+        "name": "Oklahoma City Thunder",
+        "players": [
+          "Isaiah Joe"
+        ],
+        "picks": []
+      }
+    ],
+    "source": "https://www.nba.com/news/isaiah-joe-trade-pistons-thunder",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2026-07-07-july-7-wizards-land-ayton-from-lakers",
+    "date": "2026-07-07",
+    "title": "July 7: Wizards land Ayton from Lakers",
+    "teams": [
+      {
+        "name": "Washington Wizards",
+        "players": [
+          "Jaden Hardy"
+        ],
+        "picks": [
+          "Second-round picks in 2031 and 2032"
+        ]
+      },
+      {
+        "name": "Los Angeles Lakers",
+        "players": [
+          "Deandre Ayton"
+        ],
+        "picks": []
+      }
+    ],
+    "source": "https://www.nba.com/news/deandre-ayton-trade-wizards-lakers",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2026-07-13-july-13-hornets-send-bridges-to-phoenix",
+    "date": "2026-07-13",
+    "title": "July 13: Hornets send Bridges to Phoenix",
+    "teams": [
+      {
+        "name": "Charlotte Hornets",
+        "players": [
+          "Miles Bridges"
+        ],
+        "picks": [
+          "2027 second-round pick",
+          "2029 first-round pick"
+        ]
+      },
+      {
+        "name": "Phoenix Suns",
+        "players": [
+          "Grayson Allen",
+          "Royce O’Neale"
+        ],
+        "picks": [
+          "2033 first-round pick"
+        ]
+      }
+    ],
+    "source": "https://www.nba.com/news/miles-bridges-trade-hornets-suns",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  },
+  {
+    "id": "nba-2026-09-08-september-8-grizzlies-pelicans-make-4-player-swap",
+    "date": "2026-09-08",
+    "title": "September 8: Grizzlies, Pelicans make 4-player swap",
+    "teams": [
+      {
+        "name": "Memphis Grizzlies",
+        "players": [
+          "Taj Gibson",
+          "AJ Johnson"
+        ],
+        "picks": []
+      },
+      {
+        "name": "New Orleans Pelicans",
+        "players": [
+          "Jordan Hawkins",
+          "Micah Peavy"
+        ],
+        "picks": [
+          "Future second-round pick",
+          "Future second-round pick swap"
+        ]
+      }
+    ],
+    "source": "https://www.nba.com/news/pelicans-grizzlies-hawkins-johnson-trade",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+  }
+]

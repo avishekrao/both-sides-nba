@@ -18,14 +18,14 @@ For optional live AI, configure an ignored `.env.local` using `.env.example` as 
 
 ## What works
 
-- Fanspo screenshot upload, optional AI extraction, manual confirmation and attributed legality verdict.
+- Fanspo link import or screenshot upload, confirmation, and attributed legality verdict (screenshot extraction requires AI).
 - Two-season SportsDataverse BPM blend for 654 players: current minutes count twice.
 - Sample guaranteed salary and projected-peak evidence for Ryan Rollins / Asa Newell on December 12, 2026.
-- No-pick trades receive a factual zero pick delta. For other trades, users may provide sourced projected peaks, guaranteed salary totals and pick values; these are explicitly labeled user-supplied and are not independently verified.
+- No-pick trades receive a factual zero pick delta. For other trades, trades containing picks wait for automatic valuation.
 - A protection-path expected-value calculator with validation; no fabricated pick probability model.
 - Daily standings and impact ingestion with persisted timestamps, checksums and one-attempt-per-UTC-day enforcement.
 - Shared feedback in SQLite/D1, plus browser-local export fallback.
-- A two-trade historical starter collection and explicitly labeled structural comparison based on asset counts.
+- A 51-trade historical starter collection and explicitly labeled structural comparison based on asset counts.
 - Two independent yes/no model calls behind a disabled-by-default switch.
 
 ## Data refresh and storage
@@ -36,7 +36,7 @@ Refresh does not scrape salary or potential sites. Their manual snapshots never 
 
 ## Limits and unfinished work
 
-This is not a complete NBA trade evaluator. Automatic salary and potential coverage are limited to the sample. User-supplied values enable other trades, but users must research and source each value themselves. Automated pick valuation still needs a calibrated external curve, ownership, protections and conveyance probabilities. The historical collection is not complete from 2024–25 to present; structural matching is not a value-based comparable. Team defaults depend on the source's latest completed game, which may lag the refresh date. Fanspo legality is not independently verified. No sign-and-trades or trade exceptions are supported.
+This is not a complete NBA trade evaluator. Automatic salary and potential coverage are limited to the sample. Fans are not asked to source those values. Automated pick valuation still needs a calibrated external curve, ownership, protections and conveyance probabilities. The historical collection is not complete from 2024–25 to present; structural matching is not a value-based comparable. Team defaults depend on the source's latest completed game, which may lag the refresh date. Fanspo legality is not independently verified. No sign-and-trades or trade exceptions are supported.
 
 AI remains disabled on the hosted prototype pending billing review and hosted secret configuration. No live model test has been performed. The interface and adapter are tested with mocked responses. Source timestamps and uncertainty are displayed with evidence.
 
