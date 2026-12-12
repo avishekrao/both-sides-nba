@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-12-12",
+  "purpose": "Small manually inspected research snapshot; not an approved production feed or final score input",
+  "productionReady": false,
+  "players": [
+    {
+      "name": "Ryan Rollins",
+      "team": "Milwaukee Bucks",
+      "impactCandidate": {
+        "metric": "CraftedPM",
+        "unit": "points per 100 possessions relative to average",
+        "seasonValues": {
+          "2025-26": 0.9,
+          "2026-27": 0.2
+        },
+        "displayedMinutes": {
+          "2025-26": 2376,
+          "2026-27": 580
+        },
+        "source": "https://craftednba.com/players/ryan-rollins",
+        "location": "Plus Minus table; CPM column",
+        "status": "observed_not_selected"
+      },
+      "potential": {
+        "metric": "Projected Peak CraftedPM",
+        "value": 2.2,
+        "ceiling": 3.7,
+        "floor": -0.4,
+        "source": "https://craftednba.com/player-traits/futures",
+        "status": "observed_reuse_unverified"
+      },
+      "contract": {
+        "source": "https://www.salaryswish.com/players/ryan-rollins",
+        "annualRows": [
+          {
+            "season": "2026-27",
+            "baseSalaryUsd": 4000000,
+            "reportedGuaranteedUsd": 4000000,
+            "option": null
+          },
+          {
+            "season": "2027-28",
+            "baseSalaryUsd": 4000000,
+            "reportedGuaranteedUsd": 4000000,
+            "option": "player",
+            "optionExercised": null
+          }
+        ],
+        "remainingUnpaidGuaranteedUsd": null,
+        "fullSeasonObligationScenarioUsd": 8000000,
+        "scenarioAssumptions": [
+          "Includes the full current season, not just unpaid salary",
+          "Includes player-controlled option exposure",
+          "Excludes expired 2025-26 season"
+        ],
+        "status": "research_only_automated_collection_prohibited"
+      }
+    },
+    {
+      "name": "Asa Newell",
+      "team": "Atlanta Hawks",
+      "impactCandidate": {
+        "metric": "CraftedPM",
+        "unit": "points per 100 possessions relative to average",
+        "seasonValues": {
+          "2025-26": -1.6,
+          "2026-27": -0.7
+        },
+        "displayedMinutes": {
+          "2025-26": 500,
+          "2026-27": 55
+        },
+        "source": "https://craftednba.com/players/asa-newell",
+        "location": "Plus Minus table; CPM column",
+        "status": "observed_not_selected"
+      },
+      "potential": {
+        "metric": "Projected Peak CraftedPM",
+        "value": 0.1,
+        "ceiling": 2.8,
+        "floor": -5.3,
+        "source": "https://craftednba.com/player-traits/futures",
+        "status": "observed_reuse_unverified"
+      },
+      "contract": {
+        "source": "https://www.salaryswish.com/players/asa-newell",
+        "optionConfirmation": "https://www.nba.com/hawks/news/atlanta-hawks-exercise-third-year-contract-option-for-asa-newell",
+        "annualRows": [
+          {
+            "season": "2026-27",
+            "baseSalaryUsd": 3249480,
+            "reportedGuaranteedUsd": 3249480,
+            "likelyIncentiveUsd": 150000,
+            "capHitUsd": 3399480,
+            "option": null
+          },
+          {
+            "season": "2027-28",
+            "baseSalaryUsd": 3560880,
+            "reportedGuaranteedUsd": 3560880,
+            "option": "team",
+            "optionExercised": true
+          },
+          {
+            "season": "2028-29",
+            "baseSalaryUsd": 6042813,
+            "reportedGuaranteedUsd": 0,
+            "option": "team",
+            "optionExercised": false
+          }
+        ],
+        "remainingUnpaidGuaranteedUsd": null,
+        "fullSeasonObligationScenarioUsd": 6810360,
+        "scenarioAssumptions": [
+          "Includes the full current season, not just unpaid salary",
+          "Includes exercised 2027-28 team option",
+          "Excludes unexercised 2028-29 team option",
+          "Excludes likely incentives pending earned/guaranteed status"
+        ],
+        "status": "research_only_automated_collection_prohibited"
+      }
+    }
+  ],
+  "trade": {
+    "Atlanta Hawks": {
+      "sends": [
+        "Asa Newell"
+      ],
+      "receives": [
+        "Ryan Rollins"
+      ]
+    },
+    "Milwaukee Bucks": {
+      "sends": [
+        "Ryan Rollins"
+      ],
+      "receives": [
+        "Asa Newell"
+      ]
+    },
+    "picks": []
+  },
+  "blockers": [
+    "CraftedNBA automated access/reuse not established; direct HTTP attempt returned 403. Browser reading worked.",
+    "CraftedPM includes multi-year and predictive components; it is not a clean single-season metric. Methodology also changed between the two seasons.",
+    "Newell has only 55 displayed current-season minutes; a heavy current-season blend needs explicit small-sample handling.",
+    "Dunks & Threes prior-season Actual EPM redirected to a subscription page; excluded as a free two-season feed.",
+    "SalarySwish terms prohibit automated collection; no ongoing collector enabled.",
+    "Salary totals use reported guaranteed base amounts; incentive earning status and production reuse remain unverified."
+  ],
+  "salaryPolicy": {
+    "version": "full-season-guarantees-v1",
+    "currentSeasonStart": 2026,
+    "includeFullCurrentSeason": true,
+    "includePlayerOptionExposure": true,
+    "excludeUnexercisedTeamOptions": true,
+    "excludeUnearnedIncentives": true,
+    "unknownGuarantees": "block_total"
+  }
+}

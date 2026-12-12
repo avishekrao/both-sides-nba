@@ -10,7 +10,7 @@ Four factors, deterministic per data snapshot:
 1. Overall player quality, this season plus last, heavier current-season weighting. No roster-fit score. Metric/weights TBD.
 2. External future potential. CraftedNBA Projected Peak provisional pending methodology, coverage and reuse.
 3. Pick value from external research, with full protections, rollover and conveyance conditions. Formula/probabilities TBD.
-4. Outgoing remaining guaranteed salary minus incoming remaining guaranteed salary. Do not multiply displayed annual salary by years or confuse cap hits with guarantees.
+4. Outgoing guaranteed commitment minus incoming guaranteed commitment: include the full current season and future guaranteed amounts. Count only the guaranteed portion of partial guarantees. Include exercised team options and labeled player-option exposure; exclude unexercised team options and unearned incentives. Unknown amounts block the total; never infer guarantees from cap hits.
 
 Historical completed trades from 2024–25 to present preloaded into database. Closest comparable supports explanation only; it does not influence scores or yes/no calls. Do not use post-trade outcomes as information available at the trade date when calculating comparable features.
 

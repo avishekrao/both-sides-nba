@@ -16,3 +16,19 @@ Status means initial inspection, not production access approval. No reusable com
 | Rules reference | https://www.nbpa.com/cba | Official agreement source | V1 delegates validation to Fanspo |
 
 Recommendation: acquire a small, sourced, permitted data snapshot for the sample first; then automate. Keep code licensing separate from data licensing. Do not claim a prototype meets the final spec while these fields are missing.
+
+## Hawks–Bucks sample follow-up
+
+A small manually inspected snapshot is saved in `data/research/hawks-bucks-2026-12-12.json`. Run `node scripts/check-research.mjs` to validate its arithmetic and see blockers. Its salary rows are now used for the exact dated example only, visibly labeled as research. Impact and potential observations remain outside final scoring.
+
+CraftedNBA's visible Plus Minus tables contain both seasons' CPM values: Rollins 0.9 then 0.2; Newell -1.6 then -0.7. The Futures table reports projected peaks of 2.2 and 0.1 respectively. The metric's [methodology](https://craftednba.com/glossary#craftedpm) includes predictive/multi-year components and changed between seasons. These are candidate observations, not a finalized strict two-season impact score. Newell's 55 current-season minutes make small-sample handling material. Automated reuse remains unverified.
+
+SalarySwish's observed rows distinguish Newell's $3,249,480 base from his $3,399,480 cap hit ($150,000 likely incentives). His exercised 2027–28 option contributes $3,560,880; 2028–29 remains an unexercised team option. The [Hawks' announcement](https://www.nba.com/hawks/news/atlanta-hawks-exercise-third-year-contract-option-for-asa-newell) confirms the third-year option. Rollins's rows show $4M in each of 2026–27 and 2027–28, with the latter a player option. Sources: [Newell](https://www.salaryswish.com/players/asa-newell), [Rollins](https://www.salaryswish.com/players/ryan-rollins).
+
+Adding full-season guaranteed base rows yields $6,810,360 for Newell and $8,000,000 for Rollins including player-option exposure. That scenario would add $1,189,640 for Atlanta and save the same for Milwaukee. **This is not the requested remaining-unpaid-salary calculation:** the current season is already underway, salary already paid is unknown, and incentive treatment remains unresolved.
+
+[SalarySwish terms](https://www.salaryswish.com/terms), section (d), prohibit automated collection. It is a research reference, not a backend adapter. Dunks & Threes' [2025–26 Actual EPM request](https://dunksandthrees.com/epm/actual?season=2026) redirected to `subscribe?reason=locked-season`; no attempt was made to bypass that restriction. No approved free production feed was established by this test.
+
+### Accepted salary basis
+
+The user subsequently selected full current-season plus future guaranteed amounts. The earlier remaining-unpaid-cash limitation is therefore superseded. Partial guarantees count only the guaranteed portion; player-option exposure is included and labeled; unknown guarantees block totals. The $1,189,640 sample difference now follows the selected basis, subject to the disclosed source and incentive limitations.

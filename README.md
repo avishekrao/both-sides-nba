@@ -28,7 +28,7 @@ The build creates a standalone Cloudflare Worker at `dist/server/index.js`. Site
 - Pure functions for deterministic raw factor differences and record-based default strategies.
 - Independent evaluation orchestration, tested with mock model calls. Not connected to live evidence or the public evaluation endpoint yet.
 - Expandable factor availability, trade JSON export, browser-local feedback with JSON export.
-- Seven tests for boundaries, isolation, signs, validation and missing-data handling.
+- Fifteen tests for boundaries, isolation, signs, validation, partial guarantees, options, incentives, and missing-data handling.
 
 ## Not implemented / blocked
 
@@ -36,6 +36,7 @@ The build creates a standalone Cloudflare Worker at `dist/server/index.js`. Site
 - Actual four-score normalization, strategy weights and protected-pick valuation.
 - Daily backend standings refresh and its persistence.
 - Populated historical-trade database and comparable-trade retrieval.
+- A dated salary research snapshot is now shown for the exact supplied Hawks–Bucks example. It is not a live feed.
 - Live yes/no decisions: `/api/evaluate` deliberately returns missing-data status until trustworthy server-side evidence is connected.
 - Shared feedback storage, public GitHub repository and public launch. The current deployment is owner-private.
 
@@ -52,3 +53,7 @@ Before public deployment, add shared storage, authentication/rate limits for mod
 Prototype notes are local to the visitor's browser. Export them and record what changed in `docs/feedback-log.md`. This is not yet the final class submission: it still needs live evaluations, a public repository, an external user, a launch post and a documented feedback-driven change.
 
 Code: MIT licensed. Third-party datasets and screenshots are not relicensed by this repository.
+
+## Salary policy update
+
+The user selected full-current-season plus future guarantees, rather than unpaid cash from the trade date. `worker/salary.js` calculates integer-cent totals, supports partial guarantees, labels player options and blocks unknown guarantees. The exact December 12 sample shows $1,189,640 savings for Milwaukee and added commitment for Atlanta, based on reported guaranteed base amounts. Source links and uncertainty appear in the expandable factors. `worker/salary-snapshot.js` embeds the bounded research snapshot. Update it from reviewed source data, not by scraping restricted providers.
