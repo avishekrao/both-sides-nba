@@ -40,7 +40,7 @@ export async function evaluateTrade(data,env){
  const comparisonSnapshot=await readSnapshot(env.DB,'comparisonImpact');
  const comparable=comparableTrade(data,await readHistory(env.DB),comparisonSnapshot?{...comparisonSnapshot,identity:selectedImpact.players}:null);
  const evidence={impact,salary,potential,picks,comparable};
- const missing=[];if(impact?.status!=='snapshot')missing.push('player impact');if(!salary)missing.push('guaranteed salary');if(!potential)missing.push('projected potential');if(!['available','estimated','user_supplied'].includes(picks.status))missing.push('protected-pick valuation');
+ const missing=[];if(impact?.status!=='snapshot')missing.push('player impact');if(!salary||salary.status==='partial')missing.push('guaranteed salary');if(!potential)missing.push('projected potential');if(!['available','estimated','user_supplied'].includes(picks.status))missing.push('protected-pick valuation');
  if(impact?.status!=='snapshot')return {...evidence,status:'blocked',message:'Player impact evidence is unavailable for this trade date. A decision requires that baseline. Fanspo legality is reported, not independently checked.'};
  if(env.AI_ENABLED!=='true'||!env.OPENAI_API_KEY||!env.OPENAI_MODEL)return {...evidence,status:'blocked',message:'Live AI decisions are disabled until API billing and hosted configuration are ready.'+(missing.length?' Missing evidence: '+missing.join(', ')+'.':' All four factor inputs are available.')+' Fanspo legality is reported, not independently checked.'};
  const decisions=await Promise.all(data.teams.map(async(team,i)=>{

@@ -18,10 +18,10 @@ For optional live AI, configure an ignored `.env.local` using `.env.example` as 
 
 ## What works
 
-- Fanspo link import or screenshot upload, confirmation, and attributed legality verdict (screenshot extraction requires AI).
+- Fanspo link import or screenshot upload followed by an automatic decision, with editable extracted details and an attributed Fanspo validation status (screenshot extraction requires AI).
 - Two-season SportsDataverse BPM blend for 654 players: current minutes count twice.
 - Sample guaranteed salary and projected-peak evidence for Ryan Rollins / Asa Newell on December 12, 2026.
-- No-pick trades receive a factual zero pick delta. For other trades, explicitly unprotected picks get an estimated research-based baseline; protected picks and swaps await reliable conveyance valuation.
+- No-pick trades receive a factual zero pick delta. For other trades, explicitly unprotected picks get an estimated research-based baseline. Simple top-protected picks get a clearly labeled first-year conveyance estimate; full rollover chains and swaps remain unresolved.
 - A protection-path expected-value calculator with validation; no fabricated pick probability model.
 - Daily standings and impact ingestion with persisted timestamps, checksums and one-attempt-per-UTC-day enforcement.
 - Shared feedback in SQLite/D1, plus browser-local export fallback.
@@ -36,7 +36,7 @@ Refresh does not scrape salary or potential sites. Their manual snapshots never 
 
 ## Limits and unfinished work
 
-This is not a complete NBA trade evaluator. Automatic salary coverage uses Fanspo contract pages for clearly guaranteed contracts; partially guaranteed and ambiguous option statuses remain unavailable. Future potential uses external five-season EPM forecasts when available, taking the highest projected season; older forecasts and source gaps are disclosed. The sample also has a dated CraftedNBA research snapshot. Fans are not asked to source those values. Unprotected picks use a published draft-value curve with an equal-slot assumption; simple protected picks show a partial first-year conveyance estimate that excludes later compensation. Full protected-pick and swap values need reliable conveyance terms and probabilities. The historical collection is incomplete. When player-quality estimates are available, matching uses estimates derived from pre-trade games by a model published later; pick quality and contracts are not matched. Otherwise matching uses asset counts only. Team defaults depend on the source's latest completed game, which may lag the refresh date. Fanspo legality is not independently verified. No sign-and-trades or trade exceptions are supported.
+This is not a complete NBA trade evaluator. Automatic salary coverage uses Fanspo contract pages for guaranteed contracts and explicit unconditional partial guarantees. Ambiguous amounts and option statuses remain unavailable; known subtotals are shown when possible. Future potential uses external five-season EPM forecasts when available, taking the highest projected season; older forecasts and source gaps are disclosed. The sample also has a dated CraftedNBA research snapshot. Fans are not asked to source those values. Unprotected picks use a published draft-value curve with an equal-slot assumption; simple protected picks show a partial first-year conveyance estimate that excludes later compensation. Full protected-pick and swap values need reliable conveyance terms and probabilities. The historical collection is incomplete. When player-quality estimates are available, matching uses estimates derived from pre-trade games by a model published later; pick quality and contracts are not matched. Otherwise matching uses asset counts only. Team defaults depend on the source's latest completed game, which may lag the refresh date. Fanspo legality is not independently verified. No sign-and-trades or trade exceptions are supported.
 
 AI remains disabled on the hosted prototype pending billing review and hosted secret configuration. No live model test has been performed. The interface and adapter are tested with mocked responses. Source timestamps and uncertainty are displayed with evidence.
 
@@ -46,7 +46,7 @@ AI remains disabled on the hosted prototype pending billing review and hosted se
 
 ## Attribution and license
 
-Code: MIT. Data licenses are separate. Data: SportsDataverse (sportsdataverse.org), CC BY 4.0 — https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_player_impact . The compilation license does not override upstream provider terms. Small manual salary/potential observations link to their sources; no automated salary or CraftedNBA collector is enabled. See `docs/sources.md` for methodology and limitations.
+Code: MIT. Data licenses are separate. Data: SportsDataverse (sportsdataverse.org), CC BY 4.0 — https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_player_impact . The compilation license does not override upstream provider terms. Small manual salary/potential observations link to their sources; automatic salary lookup uses Fanspo contract pages; no automated CraftedNBA collector is enabled. See `docs/sources.md` for methodology and limitations.
 
 ## Class project status
 

@@ -17,12 +17,14 @@ export function automaticPickEvidence(trade){
  if(!picks.length)return pickEvidence(trade);
  const records=[];let incomplete=false;
  for(const name of picks){
-  const m=name.match(/^(\d{4}) round ([12]) · (.+?) · unprotected(?: · No protections)?$/i);
+  const m=name.match(/^(\d{4}) round ([12]) · (.+?) · unprotected(?: · No protections)?$/i)
+   ||name.match(/^(\d{4}) (first|second)[ -]round (?:pick )?\(unprotected\)$/i)?.map((v,i)=>i===2?(v.toLowerCase()==='first'?'1':'2'):v);
   if(!m){
-   const p=name.match(/^(\d{4}) round 1 · (.+?) · (topThree|topFive|topEight|topTen|topFourteen|top · through (\d+))$/i);
+   const p=name.match(/^(\d{4}) round 1 · (.+?) · (topOne|topTwo|topThree|topFour|topFive|topSix|topSeven|topEight|topNine|topTen|topFourteen|lottery|top · through (\d+))$/i)
+    ||name.match(/^(\d{4}) (first)[ -]round (?:pick )?\(top[- ](\d{1,2}) protected\)$/i)?.map((v,i)=>i===3?'top · through '+v:i===4?v:v);
    if(!p||Number(p[1])<tradeYear||Number(p[1])>tradeYear+7)return pickEvidence(trade);
-   const numbers={topthree:3,topfive:5,topeight:8,topten:10,topfourteen:14};
-   const protection=numbers[p[3].toLowerCase()]??Number(p[4]);
+   const numbers={topone:1,toptwo:2,topthree:3,topfour:4,topfive:5,topsix:6,topseven:7,topeight:8,topnine:9,topten:10,topfourteen:14,lottery:14};
+   const protection=numbers[p[3].toLowerCase()]??Number(p[4]??p[3].match(/\d+$/)?.[0]);
    if(!Number.isInteger(protection)||protection<1||protection>=30)return pickEvidence(trade);
    const value=rookieCurve.slice(protection,30).reduce((s,v)=>s+v,0)/30;
    records.push({name,value,protection,source:'https://github.com/tirdod/NBA-Draft-Pick-Value',model:'First-year conveyance only; later rights excluded'});incomplete=true;continue;
@@ -32,7 +34,7 @@ export function automaticPickEvidence(trade){
   const expected=values.reduce((s,v)=>s+v,0)/30;
   records.push({name,value:expected,source:'https://github.com/tirdod/NBA-Draft-Pick-Value',model:'Uniform 30-slot baseline; first overall pick = 100'});
  }
- if(incomplete)return {status:'partial',players:records,note:'Illustrative first-year conveyance value only, using the same equal-slot baseline. This excludes any later pick, rollover, or other compensation; it is not the full value of a protected pick. Full team pick totals are unavailable without verified conveyance terms.'};
  const sum=t=>t.picks.reduce((n,p)=>n+records.find(r=>r.name===p).value,0);
+ if(incomplete)return {status:'partial',players:records,teams:trade.teams.map((t,i)=>({name:t.name,delta:sum(trade.teams[1-i])-sum(t)})),note:'Illustrative first-year conveyance value only, using the same equal-slot baseline. This excludes any later pick, rollover, or other compensation; it is not the full value of a protected pick. The team deltas compare only these partial estimates, not full rights.'};
  return {status:'estimated',players:records,teams:trade.teams.map((t,i)=>({name:t.name,delta:sum(trade.teams[1-i])-sum(t)})),note:'Research-based draft value curve with all 30 draft positions equally likely. This is a generic baseline, not a forecast of team standings; no discount for time is applied. Protected picks and swaps need verified conveyance details.'};
 }
