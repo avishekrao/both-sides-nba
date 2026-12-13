@@ -1,4 +1,5 @@
 import {guaranteedCommitment} from './salary.js';
+import {playerDirectory} from './player-directory.js';
 function contractData(html,id){
  const m=html.match(/<script\b[^>]*\bid=["']__NEXT_DATA__["'][^>]*>([\s\S]*?)<\/script>/i);if(!m)throw Error('Contract page missing data');
  const a=JSON.parse(m[1]).props.pageProps.apolloState;
@@ -55,7 +56,8 @@ export async function automaticSalary(trade,snapshot,fetcher=fetch,now=new Date(
  const snapshotAge=(Date.parse(today)-Date.parse(snapshot?.observedOn))/86400000;
  if(!Number.isInteger(age)||age<0||age>1||!Number.isInteger(snapshotAge)||snapshotAge<0||snapshotAge>7||!Array.isArray(snapshot?.players))return null;
  const names=trade.teams.flatMap(t=>t.players),matched=[];
- for(const name of names){const exact=snapshot.players.filter(p=>p.name.toLowerCase()===name.toLowerCase());const candidates=exact.length?exact:snapshot.players.filter(p=>normalizedName(p.name)===normalizedName(name));const p=candidates.length===1?candidates[0]:null;matched.push(p&&/^\d+$/.test(String(p.id))?{...p,name}:{name,id:null,reason:candidates.length>1?'Player name matches multiple records':p?'Player record lacks a usable ID':'Player not found in the current player list'})}
+ const playerIndex=[...snapshot.players,...playerDirectory.filter(p=>!snapshot.players.some(q=>String(q.id)===p.id))];
+ for(const name of names){const exact=playerIndex.filter(p=>p.name.toLowerCase()===name.toLowerCase());const candidates=exact.length?exact:playerIndex.filter(p=>normalizedName(p.name)===normalizedName(name));const p=candidates.length===1?candidates[0]:null;matched.push(p&&/^\d+$/.test(String(p.id))?{...p,name}:{name,id:null,reason:candidates.length>1?'Player name matches multiple records':p?'Player record lacks a usable ID':'Player not found in the current player list'})}
  const records=await Promise.all(matched.map(async p=>{
   const source=p.id?'https://fanspo.com/nba/players/player/'+p.id+'/contract':null;
   const unavailable=reason=>({name:p.name,status:'unavailable',totalCents:null,source,missing:[{reason}]});
