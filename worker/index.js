@@ -6,7 +6,7 @@ import {manualEvidence} from './manual-evidence.js';
 import {refreshDaily,readSnapshot,syncPublishedEvidence} from './data-refresh.js';
 import {potentialEvidence} from './potential.js';
 import {automaticPickEvidence} from './picks.js';
-import {comparableTrade,seedHistory,readHistory} from './history.js';
+import {seedHistory} from './history.js';
 import {saveFeedback} from './feedback.js';
 import {tradeImpact} from './impact.js';
 import {impactSnapshot} from './impact-snapshot.js';
@@ -37,9 +37,7 @@ export async function evaluateTrade(data,env){
  const impact=tradeImpact(data,selectedImpact);
  const userEvidence=manualEvidence(data,data.manualEvidence);
  const salary=userEvidence?.salary??sampleSalary(data)??await automaticSalary(data,selectedImpact),potential=userEvidence?.potential??potentialEvidence(data,salarySnapshot)??await automaticPotential(data,env.DB),picks=userEvidence?.picks??automaticPickEvidence(data);
- const comparisonSnapshot=await readSnapshot(env.DB,'comparisonImpact');
- const comparable=comparableTrade(data,await readHistory(env.DB),comparisonSnapshot?{...comparisonSnapshot,identity:selectedImpact.players}:null);
- const evidence={impact,salary,potential,picks,comparable};
+ const evidence={impact,salary,potential,picks};
  const missing=[];if(impact?.status!=='snapshot')missing.push('player impact');if(!salary||salary.status==='partial')missing.push('guaranteed salary');if(!potential)missing.push('projected potential');if(!['available','estimated','user_supplied'].includes(picks.status))missing.push('protected-pick valuation');
  if(env.AI_ENABLED!=='true'||!env.OPENAI_API_KEY||!env.OPENAI_MODEL)return {...evidence,status:'blocked',message:'Live AI decisions are disabled until API billing and hosted configuration are ready.'+(missing.length?' Missing evidence: '+missing.join(', ')+'.':' All four factor inputs are available.')+' Fanspo legality is reported, not independently checked.'};
  const decisions=await Promise.all(data.teams.map(async(team,i)=>{

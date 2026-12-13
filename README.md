@@ -25,7 +25,6 @@ For optional live AI, configure an ignored `.env.local` using `.env.example` as 
 - A protection-path expected-value calculator with validation; no fabricated pick probability model.
 - Daily standings and impact ingestion with persisted timestamps, checksums and one-attempt-per-UTC-day enforcement.
 - Shared feedback in SQLite/D1, plus browser-local export fallback.
-- A 54-trade historical starter collection, with comparisons using dated player-impact estimates and asset counts when available; otherwise it falls back to asset counts.
 - Two independent yes/no model calls behind a disabled-by-default switch.
 
 ## Data refresh and storage
@@ -36,7 +35,7 @@ Refresh does not scrape salary or potential sites. Their manual snapshots never 
 
 ## Limits and unfinished work
 
-This is not a complete NBA trade evaluator. Automatic salary coverage uses Fanspo contract pages for guaranteed contracts and explicit unconditional partial guarantees. Ambiguous amounts and option statuses remain unavailable; known subtotals are shown when possible. Future potential uses external five-season EPM forecasts when available, taking the highest projected season; older forecasts and source gaps are disclosed. The sample also has a dated CraftedNBA research snapshot. Fans are not asked to source those values. Unprotected picks use a published draft-value curve with an equal-slot assumption; simple protected picks show a partial first-year conveyance estimate that excludes later compensation. Full protected-pick and swap values need reliable conveyance terms and probabilities. The historical collection is incomplete. When player-quality estimates are available, matching uses estimates derived from pre-trade games by a model published later; pick quality and contracts are not matched. Otherwise matching uses asset counts only. Team defaults depend on the source's latest completed game, which may lag the refresh date. Fanspo legality is not independently verified. No sign-and-trades or trade exceptions are supported.
+This is not a complete NBA trade evaluator. Automatic salary coverage uses Fanspo contract pages for guaranteed contracts and explicit unconditional partial guarantees. Ambiguous amounts and option statuses remain unavailable; known subtotals are shown when possible. Future potential uses external five-season EPM forecasts when available, taking the highest projected season; older forecasts and source gaps are disclosed. The sample also has a dated CraftedNBA research snapshot. Fans are not asked to source those values. Unprotected picks use a published draft-value curve with an equal-slot assumption; simple protected picks show a partial first-year conveyance estimate that excludes later compensation. Full protected-pick and swap values need reliable conveyance terms and probabilities. The historical collection is incomplete and is retained for future research. Team defaults depend on the source's latest completed game, which may lag the refresh date. Fanspo legality is not independently verified. No sign-and-trades or trade exceptions are supported.
 
 AI remains disabled on the hosted prototype pending billing review and hosted secret configuration. No live model test has been performed. The interface and adapter are tested with mocked responses. Source timestamps and uncertainty are displayed with evidence.
 
