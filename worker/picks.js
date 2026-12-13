@@ -12,10 +12,26 @@ export function pickEvidence(trade){return trade.teams.some(t=>t.picks.length)?{
 // Published curve: Behbehani's rookie-contract VORP curve, first pick = 100.
 // Without a sourced future standings model, all 30 draft slots are equally likely.
 const rookieCurve=[100,91.9,84.4,77.4,70.9,64.9,59.3,54.2,49.5,45.3,41.4,37.9,34.7,31.8,29.3,27.1,25.1,23.3,21.8,20.5,19.4,18.4,17.6,17,16.4,15.9,15.5,15.1,14.7,14.4,14,13.6,13.2,12.8,12.4,11.9,11.4,10.9,10.4,9.9,9.4,8.9,8.3,7.8,7.2,6.7,6.2,5.6,5.1,4.6,4,3.5,3,2.5,2.1,1.6,1.2,0.8,0.4,0];
-export function automaticPickEvidence(trade){
+// Heuristic scenario, not actual lottery odds or a playoff prediction. Standings
+// influence fades by half for each draft beyond the next one.
+function slotWeights(owner,year,round,tradeYear,standings,tradeDate){
+ const teams=standings?.teams;
+ const age=(Date.parse(tradeDate)-Date.parse(standings?.observedOn))/86400000;
+ if(!Number.isInteger(age)||age < -1||age>7)return null;
+ if(!Array.isArray(teams)||teams.length!==30||teams.some(t=>!t.name||!Number.isFinite(t.wins)||!Number.isFinite(t.losses)||t.wins+t.losses===0))return null;
+ const team=teams.find(t=>t.name.toLowerCase()===String(owner||'').toLowerCase());if(!team)return null;
+ const pct=t=>t.wins/(t.wins+t.losses),target=pct(team),worse=teams.filter(t=>pct(t)<target).length,tied=teams.filter(t=>pct(t)===target).length;
+ const w=0.5**Math.max(0,year-(tradeYear+1));const slots=Array(30).fill((1-w)/30);
+ for(let rank=worse;rank<worse+tied;rank++){
+  if(round===1&&rank<16)for(let i=0;i<16;i++)slots[i]+=w/tied/16;
+  else slots[rank]+=w/tied;
+ }
+ return slots;
+}
+export function automaticPickEvidence(trade,standings=null){
  const picks=trade.teams.flatMap(t=>t.picks),tradeYear=Number((trade.date||'').slice(0,4));
  if(!picks.length)return pickEvidence(trade);
- const records=[];let incomplete=false,unknown=false;
+ const records=[];let incomplete=false,unknown=false,usedStandings=false;
  for(const name of picks){
   const m=name.match(/^(\d{4}) round ([12]) · (.+?) · unprotected(?: · No protections)?$/i)
    ||name.match(/^(\d{4}) (first|second)[ -]round (?:pick )?\(unprotected\)$/i)?.map((v,i)=>i===2?(v.toLowerCase()==='first'?'1':'2'):v);
@@ -26,15 +42,15 @@ export function automaticPickEvidence(trade){
    const numbers={topone:1,toptwo:2,topthree:3,topfour:4,topfive:5,topsix:6,topseven:7,topeight:8,topnine:9,topten:10,topfourteen:14,lottery:14};
    const protection=numbers[p[3].toLowerCase()]??Number(p[4]??p[3].match(/\d+$/)?.[0]);
    if(!Number.isInteger(protection)||protection<1||protection>=30){records.push({name,value:null,model:'Protection terms unavailable'});incomplete=true;unknown=true;continue}
-   const value=rookieCurve.slice(protection,30).reduce((s,v)=>s+v,0)/30;
-   records.push({name,value,protection,source:'https://github.com/tirdod/NBA-Draft-Pick-Value',model:'First-year conveyance only; later rights excluded'});incomplete=true;continue;
+   const weights=slotWeights(p[2],Number(p[1]),1,tradeYear,standings,trade.date);if(weights)usedStandings=true;const value=rookieCurve.slice(0,30).reduce((s,v,i)=>s+(i>=protection?v*(weights?.[i]??1/30):0),0);
+   records.push({name,value,protection,source:'https://github.com/tirdod/NBA-Draft-Pick-Value',model:(weights?'Standings-weighted scenario. ':'Equal-slot baseline. ')+'First-year conveyance only; later rights excluded'});incomplete=true;continue;
   }
   if(Number(m[1])<tradeYear||Number(m[1])>tradeYear+7){records.push({name,value:null,model:'Pick year unavailable'});incomplete=true;unknown=true;continue}
   const round=Number(m[2]);const values=rookieCurve.slice((round-1)*30,round*30);
-  const expected=values.reduce((s,v)=>s+v,0)/30;
-  records.push({name,value:expected,source:'https://github.com/tirdod/NBA-Draft-Pick-Value',model:'Uniform 30-slot baseline; first overall pick = 100'});
+  const weights=slotWeights(m[3],Number(m[1]),round,tradeYear,standings,trade.date);if(weights)usedStandings=true;const expected=values.reduce((s,v,i)=>s+v*(weights?.[i]??1/30),0);
+  records.push({name,value:expected,source:'https://github.com/tirdod/NBA-Draft-Pick-Value',model:(weights?'Standings-weighted scenario':'Uniform 30-slot baseline')+'; first overall pick = 100'});
  }
  const sum=t=>t.picks.reduce((n,p)=>n+records.find(r=>r.name===p).value,0);
- if(incomplete)return {status:'partial',players:records,teams:trade.teams.map((t,i)=>({name:t.name,delta:unknown?null:sum(trade.teams[1-i])-sum(t)})),note:'Illustrative first-year conveyance value only, using the same equal-slot baseline. This excludes any later pick, rollover, or other compensation; it is not the full value of a protected pick. '+(unknown?'At least one pick or swap could not be valued, so team totals are unavailable.':'The team deltas compare only these partial estimates, not full rights.')};
- return {status:'estimated',players:records,teams:trade.teams.map((t,i)=>({name:t.name,delta:sum(trade.teams[1-i])-sum(t)})),note:'Research-based draft value curve with all 30 draft positions equally likely. This is a generic baseline, not a forecast of team standings; no discount for time is applied. Protected picks and swaps need verified conveyance details.'};
+ if(incomplete)return {status:'partial',players:records,teams:trade.teams.map((t,i)=>({name:t.name,delta:unknown?null:sum(trade.teams[1-i])-sum(t)})),note:'Illustrative first-year conveyance value only. '+(usedStandings?'Where the originating team is known, current standings inform a broad scenario, with influence halved for each future year; tied records are averaged. This is not actual lottery odds or a playoff forecast. ':'Unknown teams use an equal-slot baseline. ')+' This excludes any later pick, rollover, or other compensation; it is not the full value of a protected pick. '+(unknown?'At least one pick or swap could not be valued, so team totals are unavailable.':'The team deltas compare only these partial estimates, not full rights.')};
+ return {status:'estimated',players:records,teams:trade.teams.map((t,i)=>({name:t.name,delta:sum(trade.teams[1-i])-sum(t)})),note:usedStandings?'Research-based draft curve; current standings inform a broad scenario, with influence halved for each future year. The 16 lowest current records are treated as equally likely to land in the first 16 slots; other teams use record order. This is not the NBA lottery odds, playoff forecast, or a calibrated projection. Unknown originating teams use an equal-slot baseline. No discount for time is applied.':'Research-based draft value curve with all 30 draft positions equally likely. This is a generic baseline, not a forecast of team standings; no discount for time is applied. Protected picks and swaps need verified conveyance details.'};
 }

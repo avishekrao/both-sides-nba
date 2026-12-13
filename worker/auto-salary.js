@@ -30,6 +30,13 @@ export function parseContract(html,id,seasonStart,asOf){
    const values=candidates.map(n=>n.match(/\$([\d,]+)\s+guaranteed\b/i)).filter(Boolean).map(m=>Number(m[1].replaceAll(',','')));
    if(values.length===1&&Number.isSafeInteger(values[0])&&values[0]>=0&&values[0]<=y.baseSalary)guaranteed=values[0]*100;
   }
+  // An explicitly non-guaranteed year is zero before its stated automatic
+  // guarantee date. On or after that date, status must be verified separately.
+  if(knownFlags&&y.nonGuaranteed&&!y.partiallyGuaranteed){
+   const notesForYear=notes.filter(n=>typeof n==='string'&&n.includes(label));
+   const futureDates=notesForYear.map(n=>n.match(/fully guaranteed\s+(?:on\s+)?(\d{1,2})\/(\d{1,2})\/(\d{2,4})/i)).filter(Boolean);
+   if(futureDates.length===1){const d=futureDates[0],yr=Number(d[3]),year=yr<100?2000+yr:yr,date=year+'-'+d[1].padStart(2,'0')+'-'+d[2].padStart(2,'0');if(date>asOf)guaranteed=0}
+  }
   const deadline=note.match(/deadline\s+(\d{1,2})\/(\d{1,2})\/(\d{2,4})/i);
   let status=null;
   if(confirmed)status=true;
@@ -45,7 +52,7 @@ export async function automaticSalary(trade,snapshot,fetcher=fetch,now=new Date(
  // data is appropriate for a current evaluation, not an arbitrary old trade.
  const age=(Date.parse(today)-Date.parse(trade.date))/86400000;
  const snapshotAge=(Date.parse(today)-Date.parse(snapshot?.observedOn))/86400000;
- if(!Number.isInteger(age)||age<0||age>1||!Number.isInteger(snapshotAge)||snapshotAge<0||snapshotAge>1||!Array.isArray(snapshot?.players))return null;
+ if(!Number.isInteger(age)||age<0||age>1||!Number.isInteger(snapshotAge)||snapshotAge<0||snapshotAge>7||!Array.isArray(snapshot?.players))return null;
  const names=trade.teams.flatMap(t=>t.players),matched=[];
  for(const name of names){const exact=snapshot.players.filter(p=>p.name.toLowerCase()===name.toLowerCase());const candidates=exact.length?exact:snapshot.players.filter(p=>normalizedName(p.name)===normalizedName(name));const p=candidates.length===1?candidates[0]:null;matched.push(p&&/^\d+$/.test(String(p.id))?{...p,name}:{name,id:null,reason:candidates.length>1?'Player name matches multiple records':p?'Player record lacks a usable ID':'Player not found in the current player list'})}
  const records=await Promise.all(matched.map(async p=>{
