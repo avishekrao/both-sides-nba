@@ -1,3 +1,4 @@
+import {received} from './routing.js';
 import {parquetReadObjects} from 'hyparquet';
 import {readSnapshot} from './data-refresh.js';
 
@@ -14,7 +15,7 @@ export function projectionEvidence(trade, snapshot){
   records.push({name,value:matches[0].value,asOf:matches[0].asOf,source});
  }
  const value=t=>t.players.reduce((s,n)=>s+records.find(p=>p.name===n).value,0);
- return {status:'automatic_projection',observedOn:snapshot.asOf,metric:'Highest projected EPM over the next five seasons',players:records,teams:trade.teams.map((t,i)=>({name:t.name,delta:value(trade.teams[1-i])-value(t)})),note:'Highest of five individual season forecasts from NBA EPM Projections, not a guaranteed or statistical career peak. Forecasts are model estimates and can lag today; current impact and projected value overlap.'};
+ return {status:'automatic_projection',observedOn:snapshot.asOf,metric:'Highest projected EPM over the next five seasons',players:records,teams:trade.teams.map((t,i)=>({name:t.name,delta:value({players:received(trade,i,'players')})-value(t)})),note:'Highest of five individual season forecasts from NBA EPM Projections, not a guaranteed or statistical career peak. Forecasts are model estimates and can lag today; current impact and projected value overlap.'};
 }
 
 export async function automaticPotential(trade,db,fetcher=fetch,now=new Date()){

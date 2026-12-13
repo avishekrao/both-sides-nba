@@ -1,6 +1,6 @@
 function safeSource(value){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&u.hostname.includes('.')?u.href:null}catch{return null}}
 export function manualEvidence(trade,manual){
- if(!manual)return null;if(!Array.isArray(manual.players)||!Array.isArray(manual.picks))throw Error('Manual evidence must contain player and pick lists.');
+ if(!manual)return null;if(trade.teams.length!==2)throw Error('Manual evidence is not supported for three-team trades.');if(!Array.isArray(manual.players)||!Array.isArray(manual.picks))throw Error('Manual evidence must contain player and pick lists.');
  const allPlayers=trade.teams.flatMap(t=>t.players),allPicks=trade.teams.flatMap(t=>t.picks);
  if(manual.players.length!==allPlayers.length||manual.picks.length!==allPicks.length)throw Error('Provide evidence for every player and pick.');
  const check=(items,names,kind)=>{const keys=new Set();for(const item of items){if(!item||typeof item.name!=='string'||keys.has(item.name)||!names.includes(item.name))throw Error('Each '+kind+' must match one asset exactly.');keys.add(item.name);if(!safeSource(item.source))throw Error('A valid HTTPS source is required for every '+kind+'.');}};

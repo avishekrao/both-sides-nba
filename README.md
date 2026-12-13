@@ -18,7 +18,7 @@ For optional live AI, configure an ignored `.env.local` using `.env.example` as 
 
 ## What works
 
-- Fanspo link import or screenshot upload followed by an automatic decision, with editable extracted details and source-reported validation when available (screenshot extraction requires AI).
+- Two- or three-team Fanspo link import or screenshot upload followed by automatic decisions, with editable extracted details and source-reported validation when available (screenshot extraction requires AI).
 - Two-season SportsDataverse BPM blend for 654 players: current minutes count twice.
 - Sample guaranteed salary and projected-peak evidence for Ryan Rollins / Asa Newell on December 12, 2026.
 - No-pick trades receive a factual zero pick delta. For other trades, explicitly unprotected picks get an estimated research-based baseline. Simple top-protected picks get a clearly labeled first-year conveyance estimate; full rollover chains and swaps remain unresolved.

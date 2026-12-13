@@ -1,3 +1,4 @@
+import {received} from './routing.js';
 import {guaranteedCommitment} from './salary.js';
 import {playerDirectory} from './player-directory.js';
 function contractData(html,id){
@@ -70,5 +71,5 @@ export async function automaticSalary(trade,snapshot,fetcher=fetch,now=new Date(
  }
  const byName=new Map(records.map(x=>[x.name.toLowerCase(),x.totalCents]));
  const sum=t=>t.players.reduce((s,n)=>s+byName.get(n.toLowerCase()),0);
- return {status:'automatic',observedOn:today,policy:'Full current season and future guaranteed base salary, including player-option exposure; excludes unexercised team options and incentives.',caveat:'Current Fanspo contract data may be newer than the player evidence date and may differ from other sources. Partial or non-guaranteed contracts require further verification and are not automatically scored.',players:records,teams:trade.teams.map((t,i)=>({name:t.name,savingsCents:sum(t)-sum(trade.teams[1-i])}))};
+ return {status:'automatic',observedOn:today,policy:'Full current season and future guaranteed base salary, including player-option exposure; excludes unexercised team options and incentives.',caveat:'Current Fanspo contract data may be newer than the player evidence date and may differ from other sources. Partial or non-guaranteed contracts require further verification and are not automatically scored.',players:records,teams:trade.teams.map((t,i)=>({name:t.name,savingsCents:sum(t)-sum({players:received(trade,i,'players')})}))};
 }

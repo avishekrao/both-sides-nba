@@ -1,3 +1,4 @@
+import {received} from './routing.js';
 // Versioned policy: regular season, current minutes count twice; no rounding before aggregation.
 export function blendImpact(current, previous) {
   const rows = [current, previous];
@@ -23,7 +24,7 @@ export function tradeImpact(trade,snapshot) {
   const complete=players.every(p=>p.status==='available');
   const total=t=>t.players.reduce((sum,name)=>sum+players.find(p=>p.name===name).value,0);
   return {status:complete?'snapshot':'incomplete',observedOn:snapshot.observedOn,players,
-    teams:complete?trade.teams.map((t,i)=>({name:t.name,delta:total(trade.teams[1-i])-total(t)})):[],
+    teams:complete?trade.teams.map((t,i)=>({name:t.name,delta:total({players:received(trade,i,'players')})-total(t)})):[],
     policy:'(2 × current minutes × current BPM + previous minutes × previous BPM) / (2 × current minutes + previous minutes). Regular season only. Small sample: fewer than 500 combined minutes.',
     caveat:'Sum of incoming ratings minus outgoing ratings; this is not a forecast of team wins. Refresh timestamps identify the evidence snapshot; source updates can lag.',
     source:snapshot.source, attribution:'Data: SportsDataverse (sportsdataverse.org), CC BY 4.0'};
