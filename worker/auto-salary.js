@@ -43,14 +43,16 @@ export async function automaticSalary(trade,snapshot,fetcher=fetch,now=new Date(
  // The daily player snapshot may lag the UTC calendar date. Current contract
  // data is appropriate for a current evaluation, not an arbitrary old trade.
  const age=(Date.parse(today)-Date.parse(trade.date))/86400000;
- if(trade.date!==snapshot?.observedOn||!Number.isInteger(age)||age<0||age>1)return null;
+ const snapshotAge=(Date.parse(today)-Date.parse(snapshot?.observedOn))/86400000;
+ if(!Number.isInteger(age)||age<0||age>1||!Number.isInteger(snapshotAge)||snapshotAge<0||snapshotAge>1||!Array.isArray(snapshot?.players))return null;
  const names=trade.teams.flatMap(t=>t.players),matched=[];
- for(const name of names){const p=snapshot.players.filter(p=>p.name.toLowerCase()===name.toLowerCase());if(p.length!==1||!/^\d+$/.test(String(p[0].id)))return null;matched.push(p[0])}
+ for(const name of names){const p=snapshot.players.filter(p=>p.name.toLowerCase()===name.toLowerCase());matched.push(p.length===1&&/^\d+$/.test(String(p[0].id))?p[0]:{name,id:null})}
  const records=await Promise.all(matched.map(async p=>{
+  if(!p.id)return null;
   try{const source='https://fanspo.com/nba/players/player/'+p.id+'/contract';const response=await fetcher(source,{redirect:'manual',signal:AbortSignal.timeout(12000)});if(!response.ok)return null;const html=await response.text();if(html.length>2000000)return null;return {name:p.name,...parseContract(html,p.id,Number(today.slice(0,4))-(Number(today.slice(5,7))<10?1:0),today)}}catch{return null}
  }));
  if(records.some(p=>!p||p.status!=='complete')){
-  const players=records.map((p,i)=>p||{name:matched[i].name,status:'unavailable',totalCents:null,source:'https://fanspo.com/nba/players/player/'+matched[i].id+'/contract'});
+  const players=records.map((p,i)=>p||{name:matched[i].name,status:'unavailable',totalCents:null,source:matched[i].id?'https://fanspo.com/nba/players/player/'+matched[i].id+'/contract':null});
   return {status:'partial',observedOn:today,policy:'Full current season and future guaranteed base salary; player-option exposure is included where known.',caveat:'Some guarantee amounts or option statuses could not be verified. Known amounts are shown; a team savings total is unavailable.',players,teams:trade.teams.map(t=>({name:t.name,savingsCents:null}))};
  }
  const byName=new Map(records.map(x=>[x.name.toLowerCase(),x.totalCents]));
