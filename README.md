@@ -1,4 +1,4 @@
-# Both Sides — NBA Trade Lab
+# All Sides — NBA Trade Lab
 
 A class-project prototype for casual NBA fans. One evaluator gathers deterministic evidence, then makes two independent model calls: each team accepts or rejects the proposed trade. Both must say yes. Model decisions are judgments, not predictions of NBA front offices.
 
