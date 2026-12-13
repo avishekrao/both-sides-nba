@@ -25,3 +25,5 @@ test('historical matching uses pre-trade player quality when available',()=>{
  const result=comparableTrade(trade,history,current);assert.equal(result.id,'close-quality');assert.equal(result.method,'impact-and-assets');
  const future={...current,players:current.players.map(p=>({...p,asOf:'2026-12-13'}))};assert.equal(comparableTrade(trade,history,future).method,'assets-only');
 });
+
+test('unknown source validation allows team decisions without confirmation',async()=>{const original=globalThis.fetch;globalThis.fetch=async(url)=>{if(!String(url).includes('api.openai.com'))return new Response('',{status:404});return Response.json({status:'completed',output:[{content:[{type:'output_text',text:JSON.stringify({accept:true,explanation:'The deal is acceptable.'})}]}]})};try{const t=structuredClone(trade);delete t.confirmed;t.legality='unknown';const r=await evaluateTrade(t,{OPENAI_API_KEY:'test',OPENAI_MODEL:'test',AI_ENABLED:'true'});assert.equal(r.status,'ready');assert.equal(r.decisions.length,2);assert.match(r.message,/legality is unverified/)}finally{globalThis.fetch=original}});

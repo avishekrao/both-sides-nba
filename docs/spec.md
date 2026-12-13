@@ -2,7 +2,7 @@
 
 Audience: casual NBA fans; extensible architecture for later advanced use. One agent, two independent team model calls. Two yes decisions mean success; otherwise failure. No debate or counteroffers.
 
-Input: two-team Fanspo screenshot; user confirms players, picks, protections, validation and date. Original link requested if validation is absent. Attribute CBA compliance to Fanspo. Exclude sign-and-trades and trades using exceptions.
+Input: two-team Fanspo link or screenshot; the user may edit extracted players, picks, protections and date. A source-reported failure stops evaluation; unknown validation does not block a team decision and is disclosed. Compliance is not independently verified. Exclude sign-and-trades and trades using exceptions.
 
 Defaults: record below .400 => Build for the future; .400–.600 inclusive => Stay balanced; above .600 => Win now. No games or missing record => balanced with an explicit missing-data label. Backend record/default refresh at most once per day; users can override.
 

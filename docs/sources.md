@@ -50,7 +50,7 @@ A 54-trade starter collection supplies explanatory historical comparisons. Match
 
 ## Fanspo trade links and expanded history
 
-Public Fanspo NBA trade links are imported by reading the page's embedded trade data. The importer restricts requests to Fanspo's trade URL pattern, rejects redirects and unsupported transactions, retains pick terms provided in the page, and asks for confirmation. Fanspo's result is attributed to Fanspo and may be stale; it is not independently verified. Direct page data is an integration with an undocumented format and can change. The published Fanspo terms do not establish a general API or bulk reuse license; only a link submitted by a user is fetched on demand.
+Public Fanspo NBA trade links are imported by reading the page's embedded trade data. The importer restricts requests to Fanspo's trade URL pattern, rejects redirects and unsupported transactions, retains pick terms provided in the page, and allows optional editing. Fanspo's result is attributed to Fanspo and may be stale; it is not independently verified. Direct page data is an integration with an undocumented format and can change. The published Fanspo terms do not establish a general API or bulk reuse license; only a link submitted by a user is fetched on demand.
 
 The historical starter collection now contains 54 two-team records derived from the NBA's 2024–25 and 2025–26 trade trackers and the 2025/2026 offseason trackers and the 2026–27 season tracker. Multi-team, ambiguous, exception, cash and sign-and-trade entries are excluded. Source links accompany each record. The set is incomplete. Matching uses dated player-impact estimates plus asset counts when available, and otherwise only asset counts; pick quality and contracts are not matched.
 
