@@ -1,6 +1,6 @@
 export function fanspoTradeURL(value){
  let u;try{u=new URL(value)}catch{throw Error('Enter a valid Fanspo trade URL.')}
- const m=u.pathname.match(/^\/nba\/trades\/([A-Za-z0-9_-]{4,80})\/?$/)||u.pathname.match(/^\/communities\/nba\/trades\/([A-Za-z0-9_-]{4,80})(?:\/[A-Za-z0-9_-]{1,200})?\/?$/);
+ const m=u.pathname.match(/^\/nba\/trades\/([A-Za-z0-9_-]{4,80})\/?$/)||u.pathname.match(/^\/communities\/[A-Za-z0-9_-]{1,80}\/trades\/([A-Za-z0-9_-]{4,80})(?:\/[A-Za-z0-9_-]{1,200})?\/?$/);
  if(u.protocol!=='https:'||!['fanspo.com','www.fanspo.com'].includes(u.hostname)||u.username||u.password||u.port||!m)throw Error('Use a Fanspo NBA trade link like https://fanspo.com/nba/trades/….');
  return {id:m[1],url:'https://fanspo.com/nba/trades/'+m[1]};
 }
