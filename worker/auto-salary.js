@@ -16,7 +16,7 @@ export function parseContract(html,id,seasonStart,asOf){
   const season=Number(y.fromYear),label=season+'-'+String(season+1).slice(-2);
   if(!Number.isInteger(season))throw Error('Invalid contract year');
   const note=notes.find(n=>typeof n==='string'&&n.includes(label)&&/option/i.test(n))||'';
-  const exercised=/\bexercised\b/i.test(note)&&!/\bunexercised\b/i.test(note);
+  const exercised=/\bexercised\b/i.test(note)&&!/\bunexercised\b|\bif\s+exercised\b|\bunless\s+exercised\b/i.test(note);
   const exercisedDate=note.match(/exercised\s+(\d{1,2})\/(\d{1,2})\/(\d{2,4})/i);
   let confirmed=exercised;
   if(exercisedDate){const yr=Number(exercisedDate[3]);const year=yr<100?2000+yr:yr;const d=year+'-'+exercisedDate[1].padStart(2,'0')+'-'+exercisedDate[2].padStart(2,'0');confirmed=d<=asOf}
@@ -29,6 +29,7 @@ export function parseContract(html,id,seasonStart,asOf){
    const candidates=notes.filter(n=>typeof n==='string'&&n.includes(label)&&!/\b(if|after|until|on|becomes|conditional|unless|by)\b/i.test(n));
    const values=candidates.map(n=>n.match(/\$([\d,]+)\s+guaranteed\b/i)).filter(Boolean).map(m=>Number(m[1].replaceAll(',','')));
    if(values.length===1&&Number.isSafeInteger(values[0])&&values[0]>=0&&values[0]<=y.baseSalary)guaranteed=values[0]*100;
+   if(guaranteed===null){const futureDraft=notes.filter(n=>typeof n==='string'&&n.includes(label)).map(n=>n.match(/\$([\d,]+)\s+guaranteed,\s*fully guaranteed on the day of the second round of the (20\d{2}) NBA Draft/i)).filter(Boolean).filter(m=>Number(m[2])>Number(asOf.slice(0,4)));if(futureDraft.length===1){const v=Number(futureDraft[0][1].replaceAll(',',''));if(Number.isSafeInteger(v)&&v>=0&&v<=y.baseSalary)guaranteed=v*100}}
   }
   // An explicitly non-guaranteed year is zero before its stated automatic
   // guarantee date. On or after that date, status must be verified separately.
