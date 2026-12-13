@@ -27,7 +27,12 @@ export function parseFanspoHTML(html,id){
   const name=d.year+' round '+d.round+' · '+owner+' · '+terms.join(' · ');from.picks.push(name);routes.push({from:from.name,to:to.name,kind:'picks',name});
  }
  const date=typeof tr.checkedAsOf==='string'?tr.checkedAsOf.slice(0,10):typeof tr.validatedAt==='string'?tr.validatedAt.slice(0,10):'';
- return {teams:[...byId.values()],routes,date:/^\d{4}-\d{2}-\d{2}$/.test(date)?date:'',legality:tr.isValid===true?'pass':tr.isValid===false?'fail':'unknown',season:tr.seasonId||'',note:'Imported from a public Fanspo trade. Confirm players, pick terms and Fanspo’s recorded validation; details and historical rules may be stale.'};
+ const capByTeam={};
+ for(const meta of tr.teamsMeta){
+  const raw=meta.problems?.find(p=>p.abbr==='FB'&&typeof p.description==='string')?.description;if(!raw||raw.length>20000)continue;
+  try{const d=JSON.parse(raw);const keys=['cap','tax','apron','apronTwo','originalCapAllocation','originalTaxAllocation','originalApronAllocation'];if(!keys.every(k=>Number.isFinite(d[k])&&d[k]>=0)||!(d.cap>0&&d.tax>d.cap&&d.apron>d.tax&&d.apronTwo>d.apron))continue;capByTeam[meta.longName]={salaryCap:d.cap,taxThreshold:d.tax,firstApron:d.apron,secondApron:d.apronTwo,capSalary:d.originalCapAllocation,taxSalary:d.originalTaxAllocation,apronSalary:d.originalApronAllocation};}catch{}
+ }
+ return {teams:[...byId.values()],routes,capByTeam,date:/^\d{4}-\d{2}-\d{2}$/.test(date)?date:'',legality:tr.isValid===true?'pass':tr.isValid===false?'fail':'unknown',season:tr.seasonId||'',note:'Imported from a public Fanspo trade. Confirm players, pick terms and Fanspo’s recorded validation; details and historical rules may be stale.'};
 }
 export async function importFanspo(value,fetcher=fetch){
  const {id,url}=fanspoTradeURL(value);
@@ -36,4 +41,18 @@ export async function importFanspo(value,fetcher=fetch){
  const length=Number(res.headers.get('content-length'));if(length>2000000)throw Error('Fanspo page is too large.');
  const body=await res.text();if(body.length>2000000)throw Error('Fanspo page is too large.');
  return {...parseFanspoHTML(body,id),sourceUrl:url};
+}
+
+// Never trust financial numbers or an edited trade sent by the browser. Reload
+// the user's approved Fanspo URL and use only a recently dated exact match.
+export async function currentTradeCap(trade,fetcher=fetch,now=new Date()){
+ if(!trade.sourceUrl)return null;
+ try{
+  const imported=await importFanspo(trade.sourceUrl,fetcher);const today=now.toISOString().slice(0,10),age=(Date.parse(today)-Date.parse(imported.date))/86400000;
+  if(!Number.isInteger(age)||age<0||age>1)return null;
+  const compact=t=>t.teams.map(x=>({name:x.name,players:[...x.players].sort(),picks:[...x.picks].sort()})).sort((a,b)=>a.name.localeCompare(b.name));
+  if(JSON.stringify(compact(imported))!==JSON.stringify(compact(trade)))return null;
+  if(trade.teams.length===3){const routes=t=>(t.routes||[]).map(r=>[r.from,r.to,r.kind,r.name].join('\u0000')).sort();if(JSON.stringify(routes(imported))!==JSON.stringify(routes(trade)))return null}
+  return {observedOn:imported.date,source:imported.sourceUrl,teams:imported.capByTeam};
+ }catch{return null}
 }

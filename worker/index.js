@@ -3,7 +3,7 @@ import {received} from './routing.js';
 import {automaticSalary} from './auto-salary.js';
 import {automaticPotential} from './auto-potential.js';
 import {reserveRequest} from './usage-limit.js';
-import {importFanspo} from './fanspo.js';
+import {importFanspo,currentTradeCap} from './fanspo.js';
 import {manualEvidence} from './manual-evidence.js';
 import {refreshDaily,readSnapshot,syncPublishedEvidence} from './data-refresh.js';
 import {potentialEvidence} from './potential.js';
@@ -41,7 +41,8 @@ export async function evaluateTrade(data,env){
  const missing=[];if(impact?.status!=='snapshot')missing.push('player impact');if(!salary||salary.status==='partial')missing.push('guaranteed salary');if(!potential)missing.push('projected potential');
  if(env.AI_ENABLED!=='true'||!env.OPENAI_API_KEY||!env.OPENAI_MODEL)return {...evidence,status:'blocked',message:'Live AI decisions are disabled until API billing and hosted configuration are ready.'+(missing.length?' Missing evidence: '+missing.join(', ')+'.':' All three factor inputs are available.')+' Fanspo legality is reported, not independently checked.'};
  const standings=await readSnapshot(env.DB,'standings');
- const contexts=await Promise.all(data.teams.map(team=>teamContext(team.name,standings,env.DB)));
+ const [contexts,capSnapshot]=await Promise.all([Promise.all(data.teams.map(team=>teamContext(team.name,standings,env.DB))),currentTradeCap(data)]);
+ for(let i=0;i<contexts.length;i++){const cap=capSnapshot?.teams?.[data.teams[i].name];if(cap)contexts[i].salaryCapSituation={...cap,observedOn:capSnapshot.observedOn,source:capSnapshot.source,note:'Fanspo pre-trade estimates; cap, tax and apron totals use different definitions and can be stale.'}}
  const decisions=await Promise.all(data.teams.map(async(team,i)=>{
  const evidence={impact:impact?.teams?.[i]?.delta??null,impactDetails:impact?.status==='incomplete'?impact.players.map(p=>({name:p.name,value:p.value??null,note:p.note??null})):null,potential:potential?.teams[i]?.delta??null,savingsDollars:salary?.teams[i]?.savingsCents!=null?salary.teams[i].savingsCents/100:null,missing,notes:[impact?.caveat,potential?.note,salary?.caveat].filter(Boolean)};
  const input={team:team.name,teamContext:contexts[i],sends:{players:team.players,picks:team.picks},receives:{players:received(data,i,'players'),picks:received(data,i,'picks')},evidence};
