@@ -33,7 +33,10 @@ export function parseContract(html,id,seasonStart,asOf){
 }
 export async function automaticSalary(trade,snapshot,fetcher=fetch,now=new Date()){
  const today=now.toISOString().slice(0,10);
- if(trade.date!==today)return null;
+ // The daily player snapshot may lag the UTC calendar date. Current contract
+ // data is appropriate for a current evaluation, not an arbitrary old trade.
+ const age=(Date.parse(today)-Date.parse(trade.date))/86400000;
+ if(trade.date!==snapshot?.observedOn||!Number.isInteger(age)||age<0||age>1)return null;
  const names=trade.teams.flatMap(t=>t.players),matched=[];
  for(const name of names){const p=snapshot.players.filter(p=>p.name.toLowerCase()===name.toLowerCase());if(p.length!==1||!/^\d+$/.test(String(p[0].id)))return null;matched.push(p[0])}
  const records=await Promise.all(matched.map(async p=>{
@@ -42,5 +45,5 @@ export async function automaticSalary(trade,snapshot,fetcher=fetch,now=new Date(
  if(records.some(p=>!p||p.status!=='complete'))return null;
  const byName=new Map(records.map(x=>[x.name.toLowerCase(),x.totalCents]));
  const sum=t=>t.players.reduce((s,n)=>s+byName.get(n.toLowerCase()),0);
- return {status:'automatic',observedOn:today,policy:'Full current season and future guaranteed base salary, including player-option exposure; excludes unexercised team options and incentives.',caveat:'Fanspo contract data may differ from other sources. Partial or non-guaranteed contracts require further verification and are not automatically scored.',players:records,teams:trade.teams.map((t,i)=>({name:t.name,savingsCents:sum(t)-sum(trade.teams[1-i])}))};
+ return {status:'automatic',observedOn:today,policy:'Full current season and future guaranteed base salary, including player-option exposure; excludes unexercised team options and incentives.',caveat:'Current Fanspo contract data may be newer than the player evidence date and may differ from other sources. Partial or non-guaranteed contracts require further verification and are not automatically scored.',players:records,teams:trade.teams.map((t,i)=>({name:t.name,savingsCents:sum(t)-sum(trade.teams[1-i])}))};
 }
