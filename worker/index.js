@@ -1,4 +1,5 @@
 import {automaticSalary} from './auto-salary.js';
+import {automaticPotential} from './auto-potential.js';
 import {reserveRequest} from './usage-limit.js';
 import {importFanspo} from './fanspo.js';
 import {manualEvidence} from './manual-evidence.js';
@@ -35,7 +36,7 @@ export async function evaluateTrade(data,env){
  const selectedImpact=latestImpact.observedOn===data.date?latestImpact:await readSnapshot(env.DB,'impact:'+data.date,data.date===impactSnapshot.observedOn?impactSnapshot:latestImpact);
  const impact=tradeImpact(data,selectedImpact);
  const userEvidence=manualEvidence(data,data.manualEvidence);
- const salary=userEvidence?.salary??sampleSalary(data)??await automaticSalary(data,selectedImpact),potential=userEvidence?.potential??potentialEvidence(data,salarySnapshot),picks=userEvidence?.picks??automaticPickEvidence(data);
+ const salary=userEvidence?.salary??sampleSalary(data)??await automaticSalary(data,selectedImpact),potential=userEvidence?.potential??potentialEvidence(data,salarySnapshot)??await automaticPotential(data,env.DB),picks=userEvidence?.picks??automaticPickEvidence(data);
  const comparisonSnapshot=await readSnapshot(env.DB,'comparisonImpact');
  const comparable=comparableTrade(data,await readHistory(env.DB),comparisonSnapshot?{...comparisonSnapshot,identity:selectedImpact.players}:null);
  const evidence={impact,salary,potential,picks,comparable};
