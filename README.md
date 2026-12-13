@@ -6,17 +6,35 @@ A class-project prototype for casual NBA fans. One evaluator gathers available e
 
 ## Run locally
 
-Requires Node 22.13+ and Python 3 for the optional snapshot downloader.
+You need Node.js 22.13 or newer, npm, and an OpenAI API key with access to a supported model. API calls use your own OpenAI account and may incur charges. The key stays on your machine and is sent to OpenAI; it is not sent to the hosted All Sides site.
 
-```sh
-npm ci
-npm test
-npm run dev
-```
+1. Clone the repository and install dependencies:
 
-Open http://127.0.0.1:4317 and load the Hawks–Bucks example. The app creates an ignored local SQLite database and applies schema migrations automatically. AI is disabled by default, so this flow incurs no model charges.
+   ```sh
+   git clone https://github.com/avishekrao/both-sides-nba.git
+   cd both-sides-nba
+   npm ci
+   ```
 
-For optional live AI, configure an ignored `.env.local` using `.env.example` as a guide. Supply your own OpenAI API key, model and `AI_ENABLED=true` only after reviewing API billing. Never commit keys. The key used by the original author is not distributed. One independent Responses API call per team powers decisions; screenshot extraction uses an additional call. No other team's decision is included in a team's prompt. Automated tests use a mocked transport, not paid API calls.
+2. Copy `.env.example` to `.env.local`, then edit `.env.local` in a text editor:
+
+   ```sh
+   cp .env.example .env.local
+   ```
+
+   Set `OPENAI_API_KEY` to your own key, set `AI_ENABLED=true`, and leave `OPENAI_MODEL=gpt-6-luna` or choose another available model that supports image input and structured outputs. Keep `OWNER_PRIVATE_ADMIN=false`. The `.env.local` file is ignored by Git; do not share or commit it.
+
+3. Start the app:
+
+   ```sh
+   npm run dev
+   ```
+
+4. Open http://127.0.0.1:4317, then submit a public Fanspo link or upload a screenshot. Press Ctrl+C in the terminal to stop the server.
+
+The local server listens only on your computer and creates an ignored SQLite database in `.local/`. Each team decision makes a separate Responses API call; screenshot extraction makes an additional call. Model calls use `store: false`. Evidence is retrieved from external sources when available, and uploaded screenshots are sent to OpenAI for analysis. Local development uses the same daily request cap as the hosted site. Run `npm test` to check the implementation without making paid model calls.
+
+To explore without API charges, leave `AI_ENABLED=false`; AI-powered screenshot extraction and verdicts will be unavailable.
 
 ## What works
 
