@@ -15,14 +15,24 @@ const rookieCurve=[100,91.9,84.4,77.4,70.9,64.9,59.3,54.2,49.5,45.3,41.4,37.9,34
 export function automaticPickEvidence(trade){
  const picks=trade.teams.flatMap(t=>t.picks),tradeYear=Number((trade.date||'').slice(0,4));
  if(!picks.length)return pickEvidence(trade);
- const records=[];
+ const records=[];let incomplete=false;
  for(const name of picks){
   const m=name.match(/^(\d{4}) round ([12]) · (.+?) · unprotected(?: · No protections)?$/i);
-  if(!m||Number(m[1])<tradeYear||Number(m[1])>tradeYear+7)return pickEvidence(trade);
+  if(!m){
+   const p=name.match(/^(\d{4}) round 1 · (.+?) · (topThree|topFive|topEight|topTen|topFourteen|top · through (\d+))$/i);
+   if(!p||Number(p[1])<tradeYear||Number(p[1])>tradeYear+7)return pickEvidence(trade);
+   const numbers={topthree:3,topfive:5,topeight:8,topten:10,topfourteen:14};
+   const protection=numbers[p[3].toLowerCase()]??Number(p[4]);
+   if(!Number.isInteger(protection)||protection<1||protection>=30)return pickEvidence(trade);
+   const value=rookieCurve.slice(protection,30).reduce((s,v)=>s+v,0)/30;
+   records.push({name,value,protection,source:'https://github.com/tirdod/NBA-Draft-Pick-Value',model:'First-year conveyance only; later rights excluded'});incomplete=true;continue;
+  }
+  if(Number(m[1])<tradeYear||Number(m[1])>tradeYear+7)return pickEvidence(trade);
   const round=Number(m[2]);const values=rookieCurve.slice((round-1)*30,round*30);
   const expected=values.reduce((s,v)=>s+v,0)/30;
   records.push({name,value:expected,source:'https://github.com/tirdod/NBA-Draft-Pick-Value',model:'Uniform 30-slot baseline; first overall pick = 100'});
  }
+ if(incomplete)return {status:'partial',players:records,note:'Illustrative first-year conveyance value only, using the same equal-slot baseline. This excludes any later pick, rollover, or other compensation; it is not the full value of a protected pick. Full team pick totals are unavailable without verified conveyance terms.'};
  const sum=t=>t.picks.reduce((n,p)=>n+records.find(r=>r.name===p).value,0);
  return {status:'estimated',players:records,teams:trade.teams.map((t,i)=>({name:t.name,delta:sum(trade.teams[1-i])-sum(t)})),note:'Research-based draft value curve with all 30 draft positions equally likely. This is a generic baseline, not a forecast of team standings; no discount for time is applied. Protected picks and swaps need verified conveyance details.'};
 }
