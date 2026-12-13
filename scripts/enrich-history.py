@@ -8,7 +8,9 @@ def get_csv(url):
 def norm(name):
     return re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFKD',name).encode('ascii','ignore').decode().lower())
 names={}; ratings={}
-for year in [2024,2025,2026,2027]:
+today=datetime.datetime.now(datetime.timezone.utc).date()
+season=today.year+(today.month>=10)
+for year in range(2024,season+1):
     base='https://github.com/sportsdataverse/sportsdataverse-data/releases/download/'
     impact=get_csv(base+'nba_player_impact/nba_player_impact_'+str(year)+'.csv')
     for row in impact:names.setdefault(norm(row['player_name']),set()).add(row['player_id'])

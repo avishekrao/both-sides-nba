@@ -46,13 +46,13 @@ The app now ingests SportsDataverse published impact CSVs plus `nba_stats_team_g
 
 For the sample, two manually observed CraftedNBA peak values remain a dated snapshot. For broader coverage, the app fetches the published [NBA EPM Projections](https://github.com/dannyharlan05/nba-epm-projections) current forecast data and takes the highest forecast of the next five seasons. It identifies the forecast date and source and caches the data on the backend. This is not a statistical expected career peak; current impact and projected peak overlap. The pick factor is zero only when no picks are included. A published draft-value curve and uniform slot assumptions support unprotected values and partial first-year estimates for some protected picks; full protection chains and swaps remain unresolved.
 
-A 51-trade starter collection supplies explanatory historical comparisons. Matching uses dated player impact when available and otherwise asset counts; the collection remains incomplete and is excluded from model decisions.
+A 54-trade starter collection supplies explanatory historical comparisons. Matching uses dated player impact when available and otherwise asset counts; the collection remains incomplete and is excluded from model decisions.
 
 ## Fanspo trade links and expanded history
 
 Public Fanspo NBA trade links are imported by reading the page's embedded trade data. The importer restricts requests to Fanspo's trade URL pattern, rejects redirects and unsupported transactions, retains pick terms provided in the page, and asks for confirmation. Fanspo's result is attributed to Fanspo and may be stale; it is not independently verified. Direct page data is an integration with an undocumented format and can change. The published Fanspo terms do not establish a general API or bulk reuse license; only a link submitted by a user is fetched on demand.
 
-The historical starter collection now contains 51 two-team records derived from the NBA's 2024–25 and 2025–26 trade trackers and the 2025/2026 offseason trackers. Multi-team, ambiguous, exception, cash and sign-and-trade entries are excluded. Source links accompany each record. The set is incomplete. Matching uses dated player-impact estimates plus asset counts when available, and otherwise only asset counts; pick quality and contracts are not matched.
+The historical starter collection now contains 54 two-team records derived from the NBA's 2024–25 and 2025–26 trade trackers and the 2025/2026 offseason trackers and the 2026–27 season tracker. Multi-team, ambiguous, exception, cash and sign-and-trade entries are excluded. Source links accompany each record. The set is incomplete. Matching uses dated player-impact estimates plus asset counts when available, and otherwise only asset counts; pick quality and contracts are not matched.
 
 ## Automatic Fanspo contract lookup
 

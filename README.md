@@ -25,7 +25,7 @@ For optional live AI, configure an ignored `.env.local` using `.env.example` as 
 - A protection-path expected-value calculator with validation; no fabricated pick probability model.
 - Daily standings and impact ingestion with persisted timestamps, checksums and one-attempt-per-UTC-day enforcement.
 - Shared feedback in SQLite/D1, plus browser-local export fallback.
-- A 51-trade historical starter collection, with comparisons using dated player-impact estimates and asset counts when available; otherwise it falls back to asset counts.
+- A 54-trade historical starter collection, with comparisons using dated player-impact estimates and asset counts when available; otherwise it falls back to asset counts.
 - Two independent yes/no model calls behind a disabled-by-default switch.
 
 ## Data refresh and storage

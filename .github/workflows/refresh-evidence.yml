@@ -14,6 +14,14 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Refresh historical trades
+        run: |
+          if python3 -m pip install beautifulsoup4==4.13.5 && python3 scripts/build-trade-history.py && python3 scripts/enrich-history.py; then
+            echo 'Historical trade refresh succeeded.'
+          else
+            echo 'History unavailable; retaining the last reviewed collection.'
+            git restore data/research/historical-trades.json worker/history-snapshot.js
+          fi
       - name: Build validated evidence
         run: node scripts/publish-evidence.mjs
       - name: Publish only the generated snapshot

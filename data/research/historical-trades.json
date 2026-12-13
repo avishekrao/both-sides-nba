@@ -2021,5 +2021,137 @@
         }
       ]
     ]
+  },
+  {
+    "id": "nba-2026-11-08-thunder-acquire-nique-clifford-nov-8",
+    "date": "2026-11-08",
+    "title": "Thunder acquire Nique Clifford (Nov. 8)",
+    "teams": [
+      {
+        "name": "Oklahoma City Thunder",
+        "players": [],
+        "picks": [
+          "2028 second-round pick (via Utah)",
+          "2030 second-round pick (via Minnesota)"
+        ]
+      },
+      {
+        "name": "Sacramento Kings",
+        "players": [
+          "Nique Clifford"
+        ],
+        "picks": []
+      }
+    ],
+    "source": "https://www.nba.com/news/kings-trade-nique-clifford-thunder",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [],
+      [
+        {
+          "name": "Nique Clifford",
+          "rating": -1.8101493274721019,
+          "asOf": "2026-11-03"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "nba-2026-12-03-suns-trade-jalen-green-for-dejounte-murray-dec-3",
+    "date": "2026-12-03",
+    "title": "Suns trade Jalen Green for Dejounte Murray (Dec. 3)",
+    "teams": [
+      {
+        "name": "Phoenix Suns",
+        "players": [
+          "Jalen Green"
+        ],
+        "picks": []
+      },
+      {
+        "name": "New Orleans Pelicans",
+        "players": [
+          "Dejounte Murray"
+        ],
+        "picks": [
+          "Future second-round pick",
+          "Future second-round pick swap"
+        ]
+      }
+    ],
+    "source": "https://www.nba.com/news/suns-pelicans-jalen-green-dejounte-murray-trade",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [
+        {
+          "name": "Jalen Green",
+          "rating": -2.0616226659543666,
+          "asOf": "2026-12-01"
+        }
+      ],
+      [
+        {
+          "name": "Dejounte Murray",
+          "rating": 0.35406063434201085,
+          "asOf": "2026-12-01"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "nba-2026-12-11-nets-deal-michael-porter-jr-to-pelicans-dec-11",
+    "date": "2026-12-11",
+    "title": "Nets deal Michael Porter Jr. to Pelicans (Dec. 11)",
+    "teams": [
+      {
+        "name": "New Orleans Pelicans",
+        "players": [
+          "Trey Murphy III",
+          "Jordan Poole"
+        ],
+        "picks": []
+      },
+      {
+        "name": "Brooklyn Nets",
+        "players": [
+          "Michael Porter Jr.",
+          "Terance Mann"
+        ],
+        "picks": [
+          "2027 first-round pick (Top-16 protected)",
+          "2029 first-round pick",
+          "2027 second-round pick",
+          "2028 second-round pick"
+        ]
+      }
+    ],
+    "source": "https://www.nba.com/news/nets-pelicans-michael-porter-jr-trey-murphy-trade",
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [
+        {
+          "name": "Trey Murphy III",
+          "rating": 1.4286300967309766,
+          "asOf": "2026-12-01"
+        },
+        {
+          "name": "Jordan Poole",
+          "rating": -1.3816300035760265,
+          "asOf": "2026-12-01"
+        }
+      ],
+      [
+        {
+          "name": "Michael Porter Jr.",
+          "rating": 2.4369841785676236,
+          "asOf": "2026-12-01"
+        },
+        {
+          "name": "Terance Mann",
+          "rating": -1.0679911026070963,
+          "asOf": "2026-12-01"
+        }
+      ]
+    ]
   }
 ]

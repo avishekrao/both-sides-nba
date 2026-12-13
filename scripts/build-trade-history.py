@@ -22,17 +22,25 @@ names.update({'Sixers': 'Philadelphia 76ers', 'Cavs': 'Cleveland Cavaliers',
               'Blazers': 'Portland Trail Blazers'})
 names.pop('LA', None)
 names.pop('Los Angeles', None)
-TRACKERS = [('2024-25-nba-trade-tracker', 2024, True),
-            ('2025-offseason-trade-tracker', 2025, False),
-            ('2025-26-nba-trade-tracker', 2025, True),
-            ('2026-offseason-trade-tracker', 2026, False)]
+today = datetime.datetime.now(datetime.timezone.utc).date()
+TRACKERS = []
+for start in range(2024, today.year + 1):
+    if today >= datetime.date(start, 10, 1):
+        TRACKERS.append((f'{start}-{str(start + 1)[-2:]}-nba-trade-tracker', start, True))
+    if today >= datetime.date(start + 1, 6, 1):
+        TRACKERS.append((f'{start + 1}-offseason-trade-tracker', start + 1, False))
 months = {name: index for index, name in enumerate(
     ['', 'jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'])}
 out = []
 for slug, year, season in TRACKERS:
     url = 'https://www.nba.com/news/' + slug
     request = urllib.request.Request(url, headers={'User-Agent': 'BothSides academic research'})
-    soup = BeautifulSoup(urllib.request.urlopen(request, timeout=30).read(), 'html.parser')
+    try:
+        soup = BeautifulSoup(urllib.request.urlopen(request, timeout=30).read(), 'html.parser')
+    except urllib.error.HTTPError as exc:
+        if exc.code == 404 and year >= today.year - 1:
+            continue
+        raise
     for heading in soup.find_all('h3'):
         title = heading.get_text(' ', strip=True)
         if re.search(r'rescind|sign.and.trade', title, re.I):
@@ -43,7 +51,7 @@ for slug, year, season in TRACKERS:
             continue
         month = months[match[1][:3].lower()]
         date = datetime.date(year + int(season and month <= 6), month, int(match[2])).isoformat()
-        if not '2024-07-01' <= date <= '2026-12-12':
+        if not '2024-07-01' <= date <= today.isoformat():
             continue
         groups = []
         node = heading

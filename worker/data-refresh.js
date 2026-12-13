@@ -62,7 +62,11 @@ export async function syncPublishedEvidence(db, fetcher=fetch){
  const comparison=data.comparisonImpact;
  const validComparison=comparison?.observedOn===data.observedOn&&Array.isArray(comparison.players)&&comparison.players.length>=300;
  const oldComparison=await readSnapshot(db,'comparisonImpact');
- if(prior?.observedOn>=data.observedOn&&(!validComparison||oldComparison?.observedOn>=data.observedOn))return false;
+ const history=data.history;
+ const validHistory=history?.observedOn===data.observedOn&&Array.isArray(history.trades)&&history.trades.length>=15&&history.trades.every(t=>typeof t.id==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(t.date)&&Array.isArray(t.teams)&&t.teams.length===2);
+ const oldHistory=await readSnapshot(db,'publishedHistory');
+ if(prior?.observedOn>=data.observedOn&&(!validComparison||oldComparison?.observedOn>=data.observedOn)&&(!validHistory||oldHistory?.observedOn>=data.observedOn))return false;
+ if(validHistory&&(!oldHistory||oldHistory.observedOn<data.observedOn))await db.prepare('INSERT OR REPLACE INTO snapshots(id,payload,updated_at) VALUES(?,?,?)').bind('publishedHistory',JSON.stringify(history),new Date().toISOString()).run();
  if(validComparison&&(!oldComparison||oldComparison.observedOn<data.observedOn)){
   const timestamp=new Date().toISOString();
   await db.prepare('INSERT OR REPLACE INTO snapshots(id,payload,updated_at) VALUES(?,?,?)').bind('comparisonImpact',JSON.stringify(comparison),timestamp).run();
