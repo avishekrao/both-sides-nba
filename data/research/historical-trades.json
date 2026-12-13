@@ -20,7 +20,17 @@
       }
     ],
     "source": "https://www.nba.com/news/pacers-heat-trade-thomas-bryant",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [],
+      [
+        {
+          "name": "Thomas Bryant",
+          "rating": -0.2104221722774119,
+          "asOf": "2024-12-10"
+        }
+      ]
+    ]
   },
   {
     "id": "nba-2024-12-15-warriors-get-schroder-from-nets-dec-15",
@@ -50,7 +60,28 @@
       }
     ],
     "source": "https://www.nba.com/news/dennis-schroder-trade-warriors-nets",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [
+        {
+          "name": "De’Anthony Melton",
+          "rating": 2.9809513520217266,
+          "asOf": "2024-12-10"
+        },
+        {
+          "name": "Reece Beekman",
+          "rating": -1.1978644966324934,
+          "asOf": "2024-12-10"
+        }
+      ],
+      [
+        {
+          "name": "Dennis Schröder",
+          "rating": 0.9585477701902091,
+          "asOf": "2024-12-10"
+        }
+      ]
+    ]
   },
   {
     "id": "nba-2024-12-29-lakers-trade-russell-to-nets-dec-29",
@@ -79,7 +110,33 @@
       }
     ],
     "source": "https://www.nba.com/news/lakers-nets-trade-dangelo-russell-dorian-finney-smith",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [
+        {
+          "name": "D’Angelo Russell",
+          "rating": 1.6572386036096358,
+          "asOf": "2024-12-24"
+        },
+        {
+          "name": "Maxwell Lewis",
+          "rating": -3.935085226549968,
+          "asOf": "2024-12-24"
+        }
+      ],
+      [
+        {
+          "name": "Dorian Finney-Smith",
+          "rating": 1.8643486947440897,
+          "asOf": "2024-12-24"
+        },
+        {
+          "name": "Shake Milton",
+          "rating": -1.1236692360976468,
+          "asOf": "2024-12-24"
+        }
+      ]
+    ]
   },
   {
     "id": "nba-2025-01-15-suns-acquire-richards-from-hornets-jan-15",
@@ -108,7 +165,23 @@
       }
     ],
     "source": "https://www.nba.com/news/suns-hornets-trade-nick-richards-josh-okogie",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [
+        {
+          "name": "Josh Okogie",
+          "rating": 1.2134558246121816,
+          "asOf": "2025-01-14"
+        }
+      ],
+      [
+        {
+          "name": "Nick Richards",
+          "rating": -0.6979708693848033,
+          "asOf": "2025-01-14"
+        }
+      ]
+    ]
   },
   {
     "id": "nba-2025-01-21-suns-land-3-first-rounders-from-jazz-jan-21",
@@ -133,7 +206,11 @@
       }
     ],
     "source": "https://www.nba.com/news/suns-jazz-swap-draft-picks",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [],
+      []
+    ]
   },
   {
     "id": "nba-2025-02-03-hornets-swap-picks-with-thunder-feb-3",
@@ -156,7 +233,11 @@
       }
     ],
     "source": "https://www.nba.com/news/2024-25-nba-trade-tracker",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [],
+      []
+    ]
   },
   {
     "id": "nba-2025-02-05-kings-acquire-valanciunas-from-wizards-feb-5",
@@ -182,7 +263,23 @@
       }
     ],
     "source": "https://www.nba.com/news/wizards-trade-jonas-valanciunas-to-kings",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [
+        {
+          "name": "Sidy Cissoko",
+          "rating": -1.510328080658743,
+          "asOf": "2025-02-04"
+        }
+      ],
+      [
+        {
+          "name": "Jonas Valančiūnas",
+          "rating": -0.04088239661364018,
+          "asOf": "2025-02-04"
+        }
+      ]
+    ]
   },
   {
     "id": "nba-2025-02-06-cavs-trade-for-hawks-hunter-feb-6",
@@ -212,7 +309,28 @@
       }
     ],
     "source": "https://www.nba.com/news/cavaliers-hawks-hunter-levert-niang-trade",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [
+        {
+          "name": "Caris LeVert",
+          "rating": 2.504758829383788,
+          "asOf": "2025-02-04"
+        },
+        {
+          "name": "Georges Niang",
+          "rating": -0.9887667359625669,
+          "asOf": "2025-02-04"
+        }
+      ],
+      [
+        {
+          "name": "De’Andre Hunter",
+          "rating": -0.05363358048798961,
+          "asOf": "2025-02-04"
+        }
+      ]
+    ]
   },
   {
     "id": "nba-2025-02-06-celtics-trade-springer-to-rockets-feb-6",
@@ -238,7 +356,17 @@
       }
     ],
     "source": "https://www.nba.com/news/celtics-trade-jaden-springer-rockets",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [
+        {
+          "name": "Jaden Springer",
+          "rating": -1.085372935355194,
+          "asOf": "2025-02-04"
+        }
+      ],
+      []
+    ]
   },
   {
     "id": "nba-2025-02-06-hawks-trade-bogdanovic-to-clippers-feb-6",
@@ -266,7 +394,28 @@
       }
     ],
     "source": "https://www.nba.com/news/clippers-hawks-trade-bogdan-bogdanovic",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [
+        {
+          "name": "Terance Mann",
+          "rating": -0.07208844506586101,
+          "asOf": "2025-02-04"
+        },
+        {
+          "name": "Bones Hyland",
+          "rating": -1.2574808498603325,
+          "asOf": "2025-02-04"
+        }
+      ],
+      [
+        {
+          "name": "Bogdan Bogdanović",
+          "rating": 1.8005641077122148,
+          "asOf": "2025-02-04"
+        }
+      ]
+    ]
   },
   {
     "id": "nba-2025-02-06-pistons-acquire-schroder-feb-6",
@@ -321,7 +470,28 @@
       }
     ],
     "source": "https://www.nba.com/news/new-orleans-trades-brandon-ingram-to-toronto",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [
+        {
+          "name": "Bruce Brown",
+          "rating": -2.15324279155626,
+          "asOf": "2025-02-04"
+        },
+        {
+          "name": "Kelly Olynyk",
+          "rating": 1.5278908947995191,
+          "asOf": "2025-02-04"
+        }
+      ],
+      [
+        {
+          "name": "Brandon Ingram",
+          "rating": 1.7589622486972223,
+          "asOf": "2025-02-04"
+        }
+      ]
+    ]
   },
   {
     "id": "nba-2025-02-06-suns-deal-nurkic-to-hornets-feb-6",
@@ -349,7 +519,28 @@
       }
     ],
     "source": "https://www.nba.com/news/suns-hornets-trade-jusuf-nurkic-cody-martin-vasilije-micic",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [
+        {
+          "name": "Cody Martin",
+          "rating": 1.370468258157214,
+          "asOf": "2025-02-04"
+        },
+        {
+          "name": "Vasilije Micić",
+          "rating": -1.2063322411672273,
+          "asOf": "2025-02-04"
+        }
+      ],
+      [
+        {
+          "name": "Jusuf Nurkić",
+          "rating": 2.1792107451164355,
+          "asOf": "2025-02-04"
+        }
+      ]
+    ]
   },
   {
     "id": "nba-2025-02-06-wizards-land-veteran-jackson-feb-6",
@@ -379,7 +570,23 @@
       }
     ],
     "source": "https://www.nba.com/news/sixers-trade-reggie-jackson-wizards/",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [
+        {
+          "name": "Jared Butler",
+          "rating": -0.7165724028366047,
+          "asOf": "2025-02-04"
+        }
+      ],
+      [
+        {
+          "name": "Reggie Jackson",
+          "rating": -1.2592418697717063,
+          "asOf": "2025-02-04"
+        }
+      ]
+    ]
   },
   {
     "id": "nba-2025-06-15-magic-acquire-bane-from-grizzlies-june-15",
@@ -409,7 +616,28 @@
       }
     ],
     "source": "https://www.nba.com/news/magic-grizzlies-trade-bane-caldwell-pope",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [
+        {
+          "name": "Kentavious Caldwell-Pope",
+          "rating": 1.0563082980352707,
+          "asOf": "2025-04-08"
+        },
+        {
+          "name": "Cole Anthony",
+          "rating": 0.3995485151862387,
+          "asOf": "2025-04-08"
+        }
+      ],
+      [
+        {
+          "name": "Desmond Bane",
+          "rating": 3.7169295273027734,
+          "asOf": "2025-04-08"
+        }
+      ]
+    ]
   },
   {
     "id": "nba-2025-06-17-pelicans-trade-for-no-23-pick-june-17",
@@ -638,7 +866,23 @@
       }
     ],
     "source": "https://www.nba.com/news/jazz-hornets-sexton-nurkic-trade",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [
+        {
+          "name": "Jusuf Nurkić",
+          "rating": 1.5107052012353845,
+          "asOf": "2025-04-08"
+        }
+      ],
+      [
+        {
+          "name": "Collin Sexton",
+          "rating": -0.5730205614288257,
+          "asOf": "2025-04-08"
+        }
+      ]
+    ]
   },
   {
     "id": "nba-2025-07-06-bucks-send-connaughton-to-hornets-july-6",
@@ -687,7 +931,23 @@
       }
     ],
     "source": "https://www.nba.com/news/lonzo-ball-isaac-okoro-trade",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [
+        {
+          "name": "Isaac Okoro",
+          "rating": 1.3130179681166771,
+          "asOf": "2025-04-08"
+        }
+      ],
+      [
+        {
+          "name": "Lonzo Ball",
+          "rating": 2.5376195231893983,
+          "asOf": "2025-04-08"
+        }
+      ]
+    ]
   },
   {
     "id": "nba-2025-07-06-pacers-acquire-huff-july-6",
@@ -711,7 +971,17 @@
       }
     ],
     "source": "https://www.nba.com/news/2025-offseason-trade-tracker",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [],
+      [
+        {
+          "name": "Jay Huff",
+          "rating": 0.6934844088615901,
+          "asOf": "2025-04-08"
+        }
+      ]
+    ]
   },
   {
     "id": "nba-2025-07-07-blazers-get-holiday-celtics-land-simons-july-7",
@@ -734,7 +1004,23 @@
       }
     ],
     "source": "https://www.nba.com/news/jrue-holiday-traded-to-celtics-2023",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [
+        {
+          "name": "Anfernee Simons",
+          "rating": -0.40917365003421047,
+          "asOf": "2025-04-08"
+        }
+      ],
+      [
+        {
+          "name": "Jrue Holiday",
+          "rating": 2.9277110226861653,
+          "asOf": "2025-04-08"
+        }
+      ]
+    ]
   },
   {
     "id": "nba-2025-07-08-nets-trade-for-porter-jr-nuggets-get-johnson-july-8",
@@ -785,7 +1071,28 @@
       }
     ],
     "source": "https://www.nba.com/spurs/news/spurs-aquire-kelly-olynyk",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [
+        {
+          "name": "Malaki Branham",
+          "rating": -3.222618317268271,
+          "asOf": "2025-04-08"
+        },
+        {
+          "name": "Blake Wesley",
+          "rating": -1.8427967956071658,
+          "asOf": "2025-04-08"
+        }
+      ],
+      [
+        {
+          "name": "Kelly Olynyk",
+          "rating": 1.2265981149011724,
+          "asOf": "2025-04-08"
+        }
+      ]
+    ]
   },
   {
     "id": "nba-2025-07-13-nuggets-trade-saric-to-kings-for-valanciunas-july-13",
@@ -808,7 +1115,23 @@
       }
     ],
     "source": "https://www.nba.com/nuggets/news/nuggets-acquire-jonas-valanciunas",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [
+        {
+          "name": "Dario Šarić",
+          "rating": -0.44846810941403054,
+          "asOf": "2025-04-08"
+        }
+      ],
+      [
+        {
+          "name": "Jonas Valančiūnas",
+          "rating": 0.29384397445602023,
+          "asOf": "2025-04-08"
+        }
+      ]
+    ]
   },
   {
     "id": "nba-2025-08-15-nets-acquire-haywood-highsmith-aug-15",
@@ -833,7 +1156,17 @@
       }
     ],
     "source": "https://www.nba.com/news/2025-offseason-trade-tracker",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [],
+      [
+        {
+          "name": "Haywood Highsmith",
+          "rating": -0.2359221904793536,
+          "asOf": "2025-04-08"
+        }
+      ]
+    ]
   },
   {
     "id": "nba-2026-01-09-wizards-add-4-time-all-star-trae-young-jan-9",
@@ -857,7 +1190,28 @@
       }
     ],
     "source": "https://www.nba.com/news/hawks-trade-trae-young-to-wizards-for-cj-mccollum-corey-kispert",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [
+        {
+          "name": "CJ McCollum",
+          "rating": -0.5710668656721509,
+          "asOf": "2026-01-06"
+        },
+        {
+          "name": "Corey Kispert",
+          "rating": -0.9633912372677913,
+          "asOf": "2026-01-06"
+        }
+      ],
+      [
+        {
+          "name": "Trae Young",
+          "rating": 0.47212999847200354,
+          "asOf": "2026-01-06"
+        }
+      ]
+    ]
   },
   {
     "id": "nba-2026-02-03-grizzlies-trade-jackson-jr-to-jazz-feb-3",
@@ -890,7 +1244,53 @@
       }
     ],
     "source": "https://www.nba.com/news/jaren-jackson-jr-trade-jazz-2026",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [
+        {
+          "name": "Walter Clayton Jr.",
+          "rating": -1.8389010822744238,
+          "asOf": "2026-02-03"
+        },
+        {
+          "name": "Kyle Anderson",
+          "rating": 0.35140193046748647,
+          "asOf": "2026-02-03"
+        },
+        {
+          "name": "Taylor Hendricks",
+          "rating": -3.1389140363464856,
+          "asOf": "2026-02-03"
+        },
+        {
+          "name": "Georges Niang",
+          "rating": -1.6952847101796311,
+          "asOf": "2026-02-03"
+        }
+      ],
+      [
+        {
+          "name": "Jaren Jackson Jr.",
+          "rating": 1.8885993689951381,
+          "asOf": "2026-02-03"
+        },
+        {
+          "name": "Jock Landale",
+          "rating": 1.3606630299485887,
+          "asOf": "2026-02-03"
+        },
+        {
+          "name": "John Konchar",
+          "rating": 2.0813498514716446,
+          "asOf": "2026-02-03"
+        },
+        {
+          "name": "Vince Williams Jr.",
+          "rating": 0.1809312726060428,
+          "asOf": "2026-02-03"
+        }
+      ]
+    ]
   },
   {
     "id": "nba-2026-02-04-sixers-trade-mccain-to-thunder-feb-4",
@@ -916,7 +1316,17 @@
       }
     ],
     "source": "https://www.nba.com/news/thunder-sixers-jared-mccain-trade",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [],
+      [
+        {
+          "name": "Jared McCain",
+          "rating": -2.1722304090629496,
+          "asOf": "2026-02-03"
+        }
+      ]
+    ]
   },
   {
     "id": "nba-2026-02-04-thunder-deal-dieng-to-hornets-feb-4",
@@ -941,7 +1351,23 @@
       }
     ],
     "source": "https://www.nba.com/news/thunder-trade-ousmane-dieng",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [
+        {
+          "name": "Mason Plumlee",
+          "rating": -0.7737705656294176,
+          "asOf": "2026-02-03"
+        }
+      ],
+      [
+        {
+          "name": "Ousmane Dieng",
+          "rating": -1.2232929411662667,
+          "asOf": "2026-02-03"
+        }
+      ]
+    ]
   },
   {
     "id": "nba-2026-02-05-ball-to-jazz-in-3-team-trade-feb-5",
@@ -967,7 +1393,23 @@
       }
     ],
     "source": "https://www.nba.com/news/lonzo-ball-jazz-hawks-cavs-trade",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [
+        {
+          "name": "Lonzo Ball",
+          "rating": 0.8344806656305459,
+          "asOf": "2026-02-03"
+        }
+      ],
+      [
+        {
+          "name": "Jock Landale",
+          "rating": 1.3606630299485887,
+          "asOf": "2026-02-03"
+        }
+      ]
+    ]
   },
   {
     "id": "nba-2026-02-05-celtics-add-vucevic-from-bulls-feb-5",
@@ -994,7 +1436,23 @@
       }
     ],
     "source": "https://www.nba.com/news/nikola-vucevic-trade-celtics-2026",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [
+        {
+          "name": "Anfernee Simons",
+          "rating": -0.18293388381339537,
+          "asOf": "2026-02-03"
+        }
+      ],
+      [
+        {
+          "name": "Nikola Vučević",
+          "rating": -0.03850110769227555,
+          "asOf": "2026-02-03"
+        }
+      ]
+    ]
   },
   {
     "id": "nba-2026-02-05-hornets-snag-white-from-bulls-feb-5",
@@ -1048,7 +1506,17 @@
       }
     ],
     "source": "https://www.nba.com/news/2025-26-nba-trade-tracker",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [],
+      [
+        {
+          "name": "Hunter Tyson",
+          "rating": -2.29525269015584,
+          "asOf": "2026-02-03"
+        }
+      ]
+    ]
   },
   {
     "id": "nba-2026-02-05-raptors-acquire-trayce-jackson-davis-feb-5",
@@ -1071,7 +1539,17 @@
       }
     ],
     "source": "https://www.nba.com/news/2025-26-nba-trade-tracker",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [],
+      [
+        {
+          "name": "Trayce Jackson-Davis",
+          "rating": -1.1638210311290345,
+          "asOf": "2026-02-03"
+        }
+      ]
+    ]
   },
   {
     "id": "nba-2026-02-05-timberwolves-trade-for-dosunmu-from-bulls-feb-5",
@@ -1101,7 +1579,33 @@
       }
     ],
     "source": "https://www.nba.com/news/ayo-dosunumu-trade-wolves-bulls",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [
+        {
+          "name": "Ayo Dosunmu",
+          "rating": -0.7875364978845033,
+          "asOf": "2026-02-03"
+        },
+        {
+          "name": "Julian Phillips",
+          "rating": -0.8639638385687901,
+          "asOf": "2026-02-03"
+        }
+      ],
+      [
+        {
+          "name": "Rob Dillingham",
+          "rating": -3.8564880513153885,
+          "asOf": "2026-02-03"
+        },
+        {
+          "name": "Leonard Miller",
+          "rating": -2.4467622406674434,
+          "asOf": "2026-02-03"
+        }
+      ]
+    ]
   },
   {
     "id": "nba-2026-02-05-warriors-add-porzingis-for-kuminga-hield-feb-5",
@@ -1125,7 +1629,28 @@
       }
     ],
     "source": "https://www.nba.com/news/jonathan-kuminga-kristaps-porzingis-trade",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [
+        {
+          "name": "Kristaps Porziņģis",
+          "rating": 2.1273997863511545,
+          "asOf": "2026-02-03"
+        }
+      ],
+      [
+        {
+          "name": "Jonathan Kuminga",
+          "rating": -1.6541792470664065,
+          "asOf": "2026-02-03"
+        },
+        {
+          "name": "Buddy Hield",
+          "rating": 0.06487181136841857,
+          "asOf": "2026-02-03"
+        }
+      ]
+    ]
   },
   {
     "id": "nba-2026-06-29-june-29-blazers-acquire-morant-from-grizzlies-for-grant-murray",
@@ -1149,7 +1674,28 @@
       }
     ],
     "source": "https://www.nba.com/news/blazers-grizzlies-ja-morant-trade",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [
+        {
+          "name": "Jerami Grant",
+          "rating": 0.08132184899497297,
+          "asOf": "2026-04-07"
+        },
+        {
+          "name": "Kris Murray",
+          "rating": 0.059485003713571905,
+          "asOf": "2026-04-07"
+        }
+      ],
+      [
+        {
+          "name": "Ja Morant",
+          "rating": 3.0522085678949873,
+          "asOf": "2026-04-07"
+        }
+      ]
+    ]
   },
   {
     "id": "nba-2026-07-06-july-6-celtics-send-brown-to-76ers",
@@ -1177,7 +1723,23 @@
       }
     ],
     "source": "https://www.nba.com/news/reports-sixers-to-acquire-jaylen-brown-from-celtics",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [
+        {
+          "name": "Paul George",
+          "rating": 4.698150639338798,
+          "asOf": "2026-04-07"
+        }
+      ],
+      [
+        {
+          "name": "Jaylen Brown",
+          "rating": 1.4731156149094526,
+          "asOf": "2026-04-07"
+        }
+      ]
+    ]
   },
   {
     "id": "nba-2026-07-06-july-6-hawks-acquire-wiggins-from-okc",
@@ -1201,7 +1763,17 @@
       }
     ],
     "source": "https://www.nba.com/news/reports-hawks-acquire-guard-aaron-wiggins-from-thunder",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [],
+      [
+        {
+          "name": "Aaron Wiggins",
+          "rating": 0.7503127160253928,
+          "asOf": "2026-04-07"
+        }
+      ]
+    ]
   },
   {
     "id": "nba-2026-07-06-july-6-heat-get-antetokounmpo-from-bucks",
@@ -1233,7 +1805,43 @@
       }
     ],
     "source": "https://www.nba.com/news/reports-heat-acquire-giannis-antetokounmpo-in-blockbuster-deal",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [
+        {
+          "name": "Tyler Herro",
+          "rating": 1.3031271981499442,
+          "asOf": "2026-04-07"
+        },
+        {
+          "name": "Kel’el Ware",
+          "rating": 0.4166201092801488,
+          "asOf": "2026-04-07"
+        },
+        {
+          "name": "Jaime Jaquez Jr.",
+          "rating": 0.5693003772308295,
+          "asOf": "2026-04-07"
+        },
+        {
+          "name": "Kasparas Jakučionis",
+          "rating": -1.4791312309759603,
+          "asOf": "2026-04-07"
+        }
+      ],
+      [
+        {
+          "name": "Giannis Antetokounmpo",
+          "rating": 7.5174744096661446,
+          "asOf": "2026-04-07"
+        },
+        {
+          "name": "Bobby Portis",
+          "rating": -1.5321322127048906,
+          "asOf": "2026-04-07"
+        }
+      ]
+    ]
   },
   {
     "id": "nba-2026-07-06-july-6-pistons-trade-for-swingman-joe",
@@ -1257,7 +1865,17 @@
       }
     ],
     "source": "https://www.nba.com/news/isaiah-joe-trade-pistons-thunder",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [],
+      [
+        {
+          "name": "Isaiah Joe",
+          "rating": 2.6812833504038522,
+          "asOf": "2026-04-07"
+        }
+      ]
+    ]
   },
   {
     "id": "nba-2026-07-07-july-7-wizards-land-ayton-from-lakers",
@@ -1282,7 +1900,23 @@
       }
     ],
     "source": "https://www.nba.com/news/deandre-ayton-trade-wizards-lakers",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [
+        {
+          "name": "Jaden Hardy",
+          "rating": -3.5749563471499806,
+          "asOf": "2026-04-07"
+        }
+      ],
+      [
+        {
+          "name": "Deandre Ayton",
+          "rating": -0.46721137928573625,
+          "asOf": "2026-04-07"
+        }
+      ]
+    ]
   },
   {
     "id": "nba-2026-07-13-july-13-hornets-send-bridges-to-phoenix",
@@ -1311,7 +1945,28 @@
       }
     ],
     "source": "https://www.nba.com/news/miles-bridges-trade-hornets-suns",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [
+        {
+          "name": "Miles Bridges",
+          "rating": 2.0632437022559627,
+          "asOf": "2026-04-07"
+        }
+      ],
+      [
+        {
+          "name": "Grayson Allen",
+          "rating": 0.14922280258254772,
+          "asOf": "2026-04-07"
+        },
+        {
+          "name": "Royce O’Neale",
+          "rating": 0.4255269199087097,
+          "asOf": "2026-04-07"
+        }
+      ]
+    ]
   },
   {
     "id": "nba-2026-09-08-september-8-grizzlies-pelicans-make-4-player-swap",
@@ -1339,6 +1994,32 @@
       }
     ],
     "source": "https://www.nba.com/news/pelicans-grizzlies-hawkins-johnson-trade",
-    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated."
+    "caveat": "Extracted from the NBA trade tracker; pick details may be abbreviated.",
+    "comparisonImpact": [
+      [
+        {
+          "name": "Taj Gibson",
+          "rating": -1.6516262331589109,
+          "asOf": "2026-04-07"
+        },
+        {
+          "name": "AJ Johnson",
+          "rating": -4.826797236211324,
+          "asOf": "2026-04-07"
+        }
+      ],
+      [
+        {
+          "name": "Jordan Hawkins",
+          "rating": -5.168207693499651,
+          "asOf": "2026-04-07"
+        },
+        {
+          "name": "Micah Peavy",
+          "rating": -2.055392529635094,
+          "asOf": "2026-04-07"
+        }
+      ]
+    ]
   }
 ]

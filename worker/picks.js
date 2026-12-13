@@ -17,7 +17,7 @@ export function automaticPickEvidence(trade){
  if(!picks.length)return pickEvidence(trade);
  const records=[];
  for(const name of picks){
-  const m=name.match(/^(\d{4}) round ([12]) · (.+?) · unprotected$/i);
+  const m=name.match(/^(\d{4}) round ([12]) · (.+?) · unprotected(?: · No protections)?$/i);
   if(!m||Number(m[1])<tradeYear||Number(m[1])>tradeYear+7)return pickEvidence(trade);
   const round=Number(m[2]);const values=rookieCurve.slice((round-1)*30,round*30);
   const expected=values.reduce((s,v)=>s+v,0)/30;

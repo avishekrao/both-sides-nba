@@ -35,7 +35,8 @@ export async function evaluateTrade(data,env){
  const impact=tradeImpact(data,selectedImpact);
  const userEvidence=manualEvidence(data,data.manualEvidence);
  const salary=userEvidence?.salary??sampleSalary(data)??await automaticSalary(data,selectedImpact),potential=userEvidence?.potential??potentialEvidence(data,salarySnapshot),picks=userEvidence?.picks??automaticPickEvidence(data);
- const comparable=comparableTrade(data,await readHistory(env.DB));
+ const comparisonSnapshot=await readSnapshot(env.DB,'comparisonImpact');
+ const comparable=comparableTrade(data,await readHistory(env.DB),comparisonSnapshot?{...comparisonSnapshot,identity:selectedImpact.players}:null);
  const evidence={impact,salary,potential,picks,comparable};
  const missing=[];if(impact?.status!=='snapshot')missing.push('player impact');if(!salary)missing.push('guaranteed salary');if(!potential)missing.push('projected potential');if(!['available','estimated','user_supplied'].includes(picks.status))missing.push('protected-pick valuation');
  if(missing.length)return {...evidence,status:'blocked',message:'Missing verified evidence: '+missing.join(', ')+'. Available evidence is shown below. Fanspo legality is reported, not independently checked.'};

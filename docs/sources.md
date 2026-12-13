@@ -61,3 +61,7 @@ The application fetches a Fanspo player contract page on demand for each player 
 ## Unprotected draft pick baseline
 
 The unprotected-pick baseline uses Tirdod Behbehani’s [draft value curve](https://github.com/tirdod/NBA-Draft-Pick-Value), normalized to 100 for the first pick. It assumes each of the 30 positions in a round is equally likely and uses no time discount. This is explicitly a neutral baseline, not a forecast of draft order or a protected-pick value. The model only accepts unambiguously unprotected first- or second-round picks within seven years. Protections, swaps and ambiguous terms remain missing pending credible conveyance distributions.
+
+## Comparison impact
+
+For 39 historical trades, SportsDataverse nba_current_impact provides player ratings as of a date no later than the trade, with game inputs strictly before the rating date. The model was published retrospectively and may embody model-training information unavailable at the original trade date. The app compares sorted player impact values plus a two-point penalty per unmatched player or pick, choosing the closer of the two team orientations. It does not compare contract or pick quality. When a rating is missing, it falls back to asset counts. This is a research approximation, not a validated front-office similarity model. Source: https://hoopr.sportsdataverse.org/reference/load_nba_current_impact.html

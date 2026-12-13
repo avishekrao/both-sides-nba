@@ -59,7 +59,15 @@ export async function syncPublishedEvidence(db, fetcher=fetch){
  const data=await response.json();
  if(data.version!==1||!/^\d{4}-\d{2}-\d{2}$/.test(data.observedOn)||data.observedOn>new Date().toISOString().slice(0,10)||data.impact?.observedOn!==data.observedOn||data.standings?.observedOn!==data.observedOn||!Array.isArray(data.impact.players)||data.impact.players.length<300||!Array.isArray(data.standings.teams)||data.standings.teams.length!==30)throw Error('Published evidence failed validation');
  const prior=await readSnapshot(db,'impact');
- if(prior?.observedOn>=data.observedOn)return false;
+ const comparison=data.comparisonImpact;
+ const validComparison=comparison?.observedOn===data.observedOn&&Array.isArray(comparison.players)&&comparison.players.length>=300;
+ const oldComparison=await readSnapshot(db,'comparisonImpact');
+ if(prior?.observedOn>=data.observedOn&&(!validComparison||oldComparison?.observedOn>=data.observedOn))return false;
+ if(validComparison&&(!oldComparison||oldComparison.observedOn<data.observedOn)){
+  const timestamp=new Date().toISOString();
+  await db.prepare('INSERT OR REPLACE INTO snapshots(id,payload,updated_at) VALUES(?,?,?)').bind('comparisonImpact',JSON.stringify(comparison),timestamp).run();
+ }
+ if(prior?.observedOn>=data.observedOn)return true;
  const now=new Date().toISOString();
  await db.batch([db.prepare('INSERT OR REPLACE INTO snapshots(id,payload,updated_at) VALUES(?,?,?)').bind('impact:'+data.observedOn,JSON.stringify(data.impact),now),db.prepare('INSERT OR REPLACE INTO snapshots(id,payload,updated_at) VALUES(?,?,?)').bind('impact',JSON.stringify(data.impact),now),db.prepare('INSERT OR REPLACE INTO snapshots(id,payload,updated_at) VALUES(?,?,?)').bind('standings',JSON.stringify(data.standings),now)]);
  return true;
