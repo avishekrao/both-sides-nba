@@ -15,6 +15,10 @@ All Sides was shared with basketball fans in the context of real trade discussio
 
 Fans assess trade proposals in terms of roster fit and position needs, contract length and flexibility, player development and age, and how much draft capital changes hands. They often disagree about the same assets. These are observations from the surrounding basketball discussions, not verified feedback about All Sides or proof that commenters tried it. They support showing the reasoning behind each team's decision and acknowledging uncertain evidence.
 
+### Feedback received and incorporated
+
+No product feedback was received in response to this outreach, and no product changes were incorporated from it. The surrounding trade discussions are context only.
+
 ### Visibility and evidence limits
 
 When reviewed, the public page for the linked r/nba comment displayed it as removed by a moderator; the reason was not visible. The public excerpts of the five trade discussions did not expose identifiable All Sides results or responses to them. Reddit may omit collapsed comments or change what is visible over time. The links document the owner's reported outreach and the relevant discussions, but do not independently establish how many people saw or used the site, whether the shared results remain visible, or whether readers provided feedback on the product.
