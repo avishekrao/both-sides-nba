@@ -4,7 +4,27 @@ A class-project prototype for casual NBA fans. One evaluator gathers available e
 
 [Try the public deployment](https://all-sides-nba-trade-lab.reliableclef16.chatgpt.site/). The hosted site uses a configured OpenAI API key and model.
 
-The public site has a shared limit of **50 evaluations and screenshot extractions combined per UTC day**, plus 100 feedback submissions per UTC day. A link evaluation uses one request; a screenshot followed by an evaluation uses two. The counters reset at midnight UTC. OpenAI account limits and available credits also apply. The hosting service has not exposed a confirmed site expiration date. The API key configured when this was documented expires on **January 11, 2027**; AI features will stop working then unless the key is replaced earlier.
+The public site has a shared limit of **50 evaluations and screenshot extractions combined per UTC day**, plus 100 feedback submissions per UTC day. A link evaluation uses one request; a screenshot followed by an evaluation uses two. The counters reset at midnight UTC. OpenAI account limits and available credits also apply. For planning purposes, assume the public deployment expires on **January 11, 2027**, when its configured API key expires. This is an assumed availability date, not a confirmed hosting expiration; AI features require a valid key.
+
+
+## Agent workflow
+
+```mermaid
+flowchart TD
+    A[Fanspo link or screenshot] --> B[Import or extract trade details]
+    B --> C[Gather available evidence]
+    C --> D[Player quality and potential]
+    C --> E[Contracts and team context]
+    D --> F[Independent model call for each team]
+    E --> F
+    F --> G[Each team: yes or no and explanation]
+    G --> H{Every team says yes?}
+    H -->|Yes| I[Trade succeeds]
+    H -->|No| J[Trade fails]
+    G --> K[Expandable evidence and feedback]
+```
+
+The evaluator supports two or three teams. Screenshot extraction uses an additional model call; missing evidence is identified rather than automatically blocking a decision.
 
 ## Run locally
 
@@ -70,7 +90,7 @@ Code: MIT. Data licenses are separate. Data: SportsDataverse (sportsdataverse.or
 
 ## Class project status
 
-Built: prototype, public repository, MIT license and tests. Shipped: the public deployment was tested on a cell phone that did not belong to the project owner, using a Fanspo trade link. Launch: Reddit outreach and public visibility limitations are documented in [the launch log](docs/launch-log.md). Listen: feedback collection works; external-user feedback and resulting changes remain to be documented in [the feedback log](docs/feedback-log.md).
+Built: prototype, public repository, MIT license and tests. Shipped: the public deployment was tested on a cell phone that did not belong to the project owner, using a Fanspo trade link. Launch: Reddit outreach is documented in [the launch log](docs/launch-log.md). Listen: not attempted. No feedback was collected and no changes were made as a result of that feedback; see [the feedback log](docs/feedback-log.md).
 
 ## Refresh outside Codex
 
