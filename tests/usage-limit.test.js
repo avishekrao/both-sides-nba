@@ -16,3 +16,10 @@ test('evaluations and screenshots share a daily limit, preserving earlier usage'
  assert.equal(await reserveRequest(null, 'evaluate', day), false);
  sqlite.close();
 });
+
+test('the local database bypasses site request caps without affecting hosted defaults', async () => {
+ const local = {localUnrestricted:true};
+ for(let i=0;i<105;i++) assert.equal(await reserveRequest(local, i%2 ? 'evaluate' : 'extract'),true);
+ assert.equal(await reserveRequest(local, 'feedback'),true);
+ assert.equal(await reserveRequest(local, 'unknown'),false);
+});

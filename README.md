@@ -4,6 +4,8 @@ A class-project prototype for casual NBA fans. One evaluator gathers available e
 
 [Try the public deployment](https://all-sides-nba-trade-lab.reliableclef16.chatgpt.site/). The hosted site uses a configured OpenAI API key and model.
 
+The public site has a shared limit of **50 evaluations and screenshot extractions combined per UTC day**, plus 100 feedback submissions per UTC day. A link evaluation uses one request; a screenshot followed by an evaluation uses two. The counters reset at midnight UTC. OpenAI account limits and available credits also apply. The hosting service has not exposed a confirmed site expiration date. The API key configured when this was documented expires on **January 11, 2027**; AI features will stop working then unless the key is replaced earlier.
+
 ## Run locally
 
 You need Node.js 22.13 or newer, npm, and an OpenAI API key with access to a supported model. API calls use your own OpenAI account and may incur charges. The key stays on your machine and is sent to OpenAI; it is not sent to the hosted All Sides site.
@@ -32,7 +34,7 @@ You need Node.js 22.13 or newer, npm, and an OpenAI API key with access to a sup
 
 4. Open http://127.0.0.1:4317, then submit a public Fanspo link or upload a screenshot. Press Ctrl+C in the terminal to stop the server.
 
-The local server listens only on your computer and creates an ignored SQLite database in `.local/`. Each team decision makes a separate Responses API call; screenshot extraction makes an additional call. Model calls use `store: false`. Evidence is retrieved from external sources when available, and uploaded screenshots are sent to OpenAI for analysis. Local development uses the same daily request cap as the hosted site. Run `npm test` to check the implementation without making paid model calls.
+The local server listens only on your computer and creates an ignored SQLite database in `.local/`. Each team decision makes a separate Responses API call; screenshot extraction makes an additional call. Model calls use `store: false`. Evidence is retrieved from external sources when available, and uploaded screenshots are sent to OpenAI for analysis. The local server has no application-imposed daily request or feedback caps; your own OpenAI account limits, credit balance, rate limits and charges still apply. Run `npm test` to check the implementation without making paid model calls.
 
 To explore without API charges, leave `AI_ENABLED=false`; AI-powered screenshot extraction and verdicts will be unavailable.
 

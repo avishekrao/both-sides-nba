@@ -1,5 +1,5 @@
 import {DatabaseSync} from 'node:sqlite';import fs from 'node:fs';
 export function localDB(){fs.mkdirSync('.local',{recursive:true});const db=new DatabaseSync('.local/both-sides.sqlite');db.exec('CREATE TABLE IF NOT EXISTS local_migrations(name TEXT PRIMARY KEY)');for(const file of fs.readdirSync('drizzle').filter(x=>x.endsWith('.sql')).sort()){if(!db.prepare('SELECT name FROM local_migrations WHERE name=?').get(file)){db.exec(fs.readFileSync('drizzle/'+file,'utf8'));db.prepare('INSERT INTO local_migrations(name) VALUES(?)').run(file)}}
  const wrapper=(sql,args=[])=>({bind(...params){return wrapper(sql,params)},async first(){return db.prepare(sql).get(...args)??null},async all(){return {results:db.prepare(sql).all(...args)}},async run(){const r=db.prepare(sql).run(...args);return {meta:{changes:Number(r.changes)}}}});
- return {prepare:sql=>wrapper(sql),async batch(statements){db.exec('BEGIN');try{const results=[];for(const s of statements)results.push(await s.run());db.exec('COMMIT');return results}catch(e){db.exec('ROLLBACK');throw e}}};
+ return {localUnrestricted:true,prepare:sql=>wrapper(sql),async batch(statements){db.exec('BEGIN');try{const results=[];for(const s of statements)results.push(await s.run());db.exec('COMMIT');return results}catch(e){db.exec('ROLLBACK');throw e}}};
 }

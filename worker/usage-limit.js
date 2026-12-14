@@ -1,6 +1,7 @@
 // A shared daily AI-request budget across Worker instances; feedback has its own limit.
 export async function reserveRequest(db, kind, now = new Date()) {
  if (!db || !['evaluate', 'extract', 'feedback'].includes(kind)) return false;
+ if (db.localUnrestricted === true) return true;
  const day = now.toISOString().slice(0, 10);
  const isFeedback = kind === 'feedback';
  const limit = isFeedback ? 100 : 50;
