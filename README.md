@@ -68,7 +68,7 @@ Code: MIT. Data licenses are separate. Data: SportsDataverse (sportsdataverse.or
 
 ## Class project status
 
-Built: prototype, public repository, MIT license and tests. Shipped: public deployment; independent user verification remains to be recorded. Launch: a Reddit post was attempted but removed; a visible community launch remains to be recorded. Listen: feedback collection works; external-user feedback and resulting changes remain to be documented in `docs/feedback-log.md`.
+Built: prototype, public repository, MIT license and tests. Shipped: public deployment; independent user verification remains to be recorded. Launch: Reddit outreach and public visibility limitations are documented in [the launch log](docs/launch-log.md). Listen: feedback collection works; external-user feedback and resulting changes remain to be documented in [the feedback log](docs/feedback-log.md).
 
 ## Refresh outside Codex
 
