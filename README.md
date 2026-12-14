@@ -1,6 +1,6 @@
 # All Sides — NBA Trade Lab
 
-A class-project prototype for casual NBA fans. One evaluator gathers available evidence, then makes an independent model call for each of two or three teams. Each team accepts or rejects the proposed trade; all must say yes. Model decisions are judgments, not predictions of NBA front offices.
+All Sides is a single-purpose NBA trade-evaluation agent for casual fans. It gathers available evidence and independently evaluates each team’s perspective, making a separate model call for each of two or three teams. Each team accepts or rejects the proposed trade; all must say yes. The workflow is directed by application code, while the model weighs the evidence and explains each decision. Model decisions are judgments, not predictions of NBA front offices.
 
 [Try the public deployment](https://all-sides-nba-trade-lab.reliableclef16.chatgpt.site/). The hosted site uses a configured OpenAI API key and model.
 
